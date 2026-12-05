@@ -23,10 +23,6 @@
     {
       "texte": "Contact",
       "lien": "/contact/"
-    },
-    {
-      "texte": "test",
-      "lien": "/page-test/"
     }
   ]
 }
