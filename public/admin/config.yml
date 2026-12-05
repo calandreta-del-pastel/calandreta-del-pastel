@@ -1,0 +1,150 @@
+# Interface d'édition du site (Sveltia CMS) : https://sveltiacms.app/
+# Chaque « Enregistrer » crée un commit sur GitHub, le site se republie tout seul en 1 à 2 minutes.
+backend:
+  name: github
+  repo: charlautoia/calandreta-del-pastel
+  branch: main
+  auth_methods: [token] # test : connexion par jeton GitHub ; OAuth à monter pour la version définitive
+  commit_messages:
+    create: 'Ajout {{collection}} « {{slug}} »'
+    update: 'Modification {{collection}} « {{slug}} »'
+    delete: 'Suppression {{collection}} « {{slug}} »'
+    uploadMedia: 'Ajout image « {{path}} »'
+    deleteMedia: 'Suppression image « {{path}} »'
+
+site_url: https://charlautoia.github.io/calandreta-del-pastel/
+display_url: https://charlautoia.github.io/calandreta-del-pastel/
+locale: fr
+
+# Images par défaut ; chaque page/événement range les siennes dans son propre dossier.
+media_folder: src/assets
+public_folder: ''
+
+slug:
+  encoding: ascii
+  clean_accents: true
+
+output:
+  omit_empty_optional_fields: true
+
+collections:
+  - name: evenements
+    label: Événements
+    label_singular: Événement
+    description: Les événements de l'agenda. Ils passent tout seuls dans « Déjà passés » le lendemain de leur date.
+    folder: src/content/evenements
+    path: '{{slug}}/index'
+    slug: '{{fields.date}}-{{titre}}'
+    identifier_field: titre
+    media_folder: ''
+    public_folder: ''
+    create: true
+    sortable_fields: [date, titre]
+    summary: '{{date}} – {{titre}}'
+    fields:
+      - { name: titre, label: Titre, hint: 'Ex. : Balèti de printemps' }
+      - { name: date, label: Date, widget: datetime, type: date }
+      - { name: horaire, label: Horaire, required: false, hint: 'Ex. : 20 h 30, ou « Dès 14 h »' }
+      - { name: lieu, label: Lieu, hint: "Ex. : Halle d'Occitanie, Lavaur" }
+      - { name: affiche, label: Affiche, widget: image, required: false, hint: 'Image verticale de préférence (JPG ou PNG).' }
+      - { name: lien, label: Lien, required: false, hint: 'Lien de réservation HelloAsso (https://…) ou page du site (ex. /archives/loto-2026/).' }
+      - { name: body, label: Description, widget: markdown, required: false, hint: 'Facultatif : quelques lignes sous la carte.' }
+
+  - name: pages
+    label: Pages
+    description: Les pages fixes du site.
+    files:
+      - name: accueil
+        label: Accueil
+        file: src/content/pages/accueil/index.md
+        media_folder: ''
+        public_folder: ''
+        fields:
+          - { name: titre, label: Titre, widget: hidden, default: Accueil }
+          - { name: description, label: Description pour Google, required: false }
+          - { name: image, label: Photo principale, widget: image, required: false }
+          - { name: image_alt, label: Description de la photo, required: false, hint: 'Pour les personnes malvoyantes.' }
+          - name: points
+            label: Points clés
+            widget: list
+            summary: '{{fields.texte}}'
+            fields:
+              - { name: texte, label: Texte }
+              - { name: lien, label: Lien, required: false, hint: 'Ex. : /pedagogie/' }
+          - name: actualite
+            label: Actualité (encart rose)
+            widget: object
+            required: false
+            fields:
+              - { name: image, label: Image, widget: image }
+              - { name: alt, label: Description de l'image }
+              - { name: lien, label: Lien, required: false }
+          - { name: body, label: Texte, widget: markdown }
+      - name: pedagogie
+        label: Pédagogie
+        file: src/content/pages/pedagogie/index.md
+        media_folder: ''
+        public_folder: ''
+        fields: &champs_page
+          - { name: titre, label: Titre }
+          - { name: description, label: Description pour Google, required: false }
+          - { name: image, label: Photo principale, widget: image, required: false }
+          - { name: image_alt, label: Description de la photo, required: false, hint: 'Pour les personnes malvoyantes.' }
+          - { name: body, label: Texte, widget: markdown }
+      - { name: asso-et-prix, label: Asso et prix, file: src/content/pages/asso-et-prix/index.md, media_folder: '', public_folder: '', fields: *champs_page }
+      - { name: charte, label: Charte, file: src/content/pages/charte/index.md, media_folder: '', public_folder: '', fields: *champs_page }
+      - { name: evenements, label: Événements (texte d'introduction), file: src/content/pages/evenements/index.md, media_folder: '', public_folder: '', fields: *champs_page }
+      - { name: contact, label: Contact (texte d'introduction), file: src/content/pages/contact/index.md, media_folder: '', public_folder: '', fields: *champs_page }
+
+  - name: archives
+    label: Archives
+    label_singular: Page d'archive
+    description: Pages d'événements passés (menu « Archives »).
+    folder: src/content/pages
+    path: '{{slug}}/index'
+    identifier_field: titre
+    filter: { field: archive, value: true }
+    media_folder: ''
+    public_folder: ''
+    create: true
+    fields:
+      - { name: titre, label: Titre }
+      - { name: archive, label: Page d'archive, widget: hidden, default: true }
+      - { name: description, label: Description pour Google, required: false }
+      - { name: image, label: Photo principale, widget: image, required: false }
+      - { name: image_alt, label: Description de la photo, required: false }
+      - { name: body, label: Texte, widget: markdown }
+      - name: partenaires
+        label: Partenaires / donateurs
+        widget: list
+        required: false
+        summary: '{{fields.nom}}'
+        fields:
+          - { name: nom, label: Nom }
+          - { name: info, label: Activité / ville, required: false }
+          - { name: logo, label: Logo, widget: image, required: false }
+          - { name: lien, label: Site web, required: false }
+
+  - name: infos
+    label: Infos pratiques
+    files:
+      - name: infos
+        label: Adresse, contacts, horaires, liens
+        file: src/data/infos.json
+        fields:
+          - { name: adresse, label: Adresse }
+          - { name: telephone, label: Téléphone }
+          - name: emails
+            label: Adresses e-mail
+            widget: list
+            summary: '{{fields.role}} : {{fields.adresse}}'
+            hint: 'La dernière de la liste est affichée en pied de page et sur l''accueil.'
+            fields:
+              - { name: role, label: Rôle }
+              - { name: adresse, label: E-mail }
+          - { name: horaires, label: Horaires, widget: list, field: { name: ligne, label: Ligne } }
+          - { name: instagram, label: Lien Instagram }
+          - { name: facebook, label: Lien Facebook }
+          - { name: helloasso_calandreta, label: Lien HelloAsso Calandreta }
+          - { name: helloasso_vaureoc, label: Lien HelloAsso VauréOC }
+          - { name: don, label: Lien « Faire un don » }

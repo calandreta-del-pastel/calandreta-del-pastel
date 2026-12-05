@@ -1,0 +1,18 @@
+---
+import { Image } from 'astro:assets';
+import { render, type CollectionEntry } from 'astro:content';
+import { lienSite } from '../lib/url.js';
+interface Props { evenement: CollectionEntry<'evenements'> }
+const { titre, date, horaire, lieu, affiche, lien } = Astro.props.evenement.data;
+const { Content } = await render(Astro.props.evenement);
+const jour = date.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+---
+<li class="carte">
+  {affiche && <Image src={affiche} alt={`Affiche : ${titre}`} width={480} />}
+  <div>
+    <h3>{lien ? <a href={lienSite(lien)}>{titre}</a> : titre}</h3>
+    <p class="date">{jour}{horaire && ` · ${horaire}`}</p>
+    <p class="lieu">{lieu}</p>
+    <Content />
+  </div>
+</li>

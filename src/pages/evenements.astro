@@ -1,0 +1,28 @@
+---
+import { getCollection, getEntry, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Bandeau from '../components/Bandeau.astro';
+import CarteEvenement from '../components/CarteEvenement.astro';
+import { separerEvenements } from '../lib/evenements.js';
+
+const page = (await getEntry('pages', 'evenements'))!;
+const { Content } = await render(page);
+// Calculé au moment de la publication : le site est reconstruit chaque nuit (voir .github/workflows).
+const { aVenir, passes } = separerEvenements(await getCollection('evenements'));
+---
+<Base titre={page.data.titre} description={page.data.description}>
+  <Bandeau titre={page.data.titre} image={page.data.image} alt={page.data.image_alt} />
+  <div class="prose texte"><Content /></div>
+
+  <h2>À venir</h2>
+  {aVenir.length
+    ? <ul class="grille">{aVenir.map((e) => <CarteEvenement evenement={e} />)}</ul>
+    : <p class="vide">Les prochains événements seront bientôt annoncés. Suivez-nous sur Instagram et Facebook !</p>}
+
+  {passes.length > 0 && (
+    <>
+      <h2>Déjà passés</h2>
+      <ul class="grille passes">{passes.map((e) => <CarteEvenement evenement={e} />)}</ul>
+    </>
+  )}
+</Base>

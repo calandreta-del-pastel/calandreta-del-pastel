@@ -1,0 +1,11 @@
+---
+// Titre de page + image principale facultative.
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+interface Props { titre: string; image?: ImageMetadata; alt?: string }
+const { titre, image, alt = '' } = Astro.props;
+---
+<div class:list={['bandeau', { 'avec-image': image }]}>
+  <div><h1>{titre}</h1><slot /></div>
+  {image && <Image src={image} alt={alt} widths={[480, 800, 1200]} sizes="(min-width: 48rem) 36rem, 100vw" loading="eager" />}
+</div>

@@ -1,0 +1,36 @@
+---
+import { Image } from 'astro:assets';
+import { getEntry, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Bandeau from '../components/Bandeau.astro';
+import infos from '../data/infos.json';
+import { lienSite } from '../lib/url.js';
+
+const page = (await getEntry('pages', 'accueil'))!;
+const { Content } = await render(page);
+const { description, image, image_alt, points = [], actualite } = page.data;
+---
+<Base titre="Accueil" description={description}>
+  <Bandeau titre="Notre école" image={image} alt={image_alt}>
+    <ul class="points">
+      {points.map((p) => <li>{p.lien ? <a href={lienSite(p.lien)}>{p.texte}</a> : p.texte}</li>)}
+    </ul>
+  </Bandeau>
+
+  {actualite && (
+    <section class="actualite">
+      <h2>Actualités</h2>
+      {actualite.lien
+        ? <a href={lienSite(actualite.lien)}><Image src={actualite.image} alt={actualite.alt} width={900} /></a>
+        : <Image src={actualite.image} alt={actualite.alt} width={900} />}
+    </section>
+  )}
+
+  <div class="prose texte"><Content /></div>
+
+  <section class="encart-contact">
+    <h2>Nous contacter</h2>
+    <p>Une question, une visite, une inscription ? Écrivez-nous à <a href={`mailto:${infos.emails.at(-1)?.adresse}`}>{infos.emails.at(-1)?.adresse}</a> ou appelez le {infos.telephone}.</p>
+    <a class="bouton" href={lienSite('/contact/')}>Toutes nos coordonnées</a>
+  </section>
+</Base>

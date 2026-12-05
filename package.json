@@ -1,0 +1,19 @@
+{
+  "name": "calandreta-del-pastel",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "test": "astro build && vitest run"
+  },
+  "dependencies": {
+    "@fontsource/nunito-sans": "^5.3.0",
+    "@fontsource/syne": "^5.3.0",
+    "astro": "^5.18.2"
+  },
+  "devDependencies": {
+    "vitest": "^5.1.2"
+  }
+}

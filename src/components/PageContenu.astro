@@ -1,0 +1,26 @@
+---
+// Affiche une page de la collection « pages » : titre, image, texte, partenaires.
+import { Image } from 'astro:assets';
+import { render, type CollectionEntry } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Bandeau from './Bandeau.astro';
+interface Props { page: CollectionEntry<'pages'> }
+const { page } = Astro.props;
+const { Content } = await render(page);
+const { titre, description, image, image_alt, partenaires } = page.data;
+---
+<Base titre={titre} description={description}>
+  <Bandeau titre={titre} image={image} alt={image_alt} />
+  <div class="prose texte"><Content /></div>
+  {partenaires && (
+    <ul class="partenaires">
+      {partenaires.map((p) => (
+        <li>
+          {p.logo && <Image src={p.logo} alt={`Logo ${p.nom}`} width={240} />}
+          <strong>{p.lien ? <a href={p.lien}>{p.nom}</a> : p.nom}</strong>
+          {p.info && <span>{p.info}</span>}
+        </li>
+      ))}
+    </ul>
+  )}
+</Base>

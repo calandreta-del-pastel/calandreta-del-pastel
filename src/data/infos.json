@@ -1,0 +1,29 @@
+{
+  "adresse": "1 av. Jacques Besse, 81500 Lavaur",
+  "telephone": "05 63 34 73 97",
+  "emails": [
+    {
+      "role": "Direction pédagogique",
+      "adresse": "cap.lavaur@calandreta.org"
+    },
+    {
+      "role": "Bureau associatif",
+      "adresse": "bureu.la-vaur@calandreta.org"
+    },
+    {
+      "role": "Pôle communication",
+      "adresse": "cominfocompastel@gmail.com"
+    }
+  ],
+  "horaires": [
+    "Accueil en classe : 8 h 45 – 9 h",
+    "Classe : 9 h – 12 h et 14 h – 16 h 45 (semaine de 4 jours)",
+    "Accueil des parents le soir : 16 h 45 – 17 h",
+    "Garderie : 8 h – 8 h 45 et 17 h – 18 h"
+  ],
+  "instagram": "https://www.instagram.com/calandretadelpastel/",
+  "facebook": "https://www.facebook.com/profile.php?id=61550872692265",
+  "helloasso_calandreta": "https://www.helloasso.com/associations/calandreta-del-pastel",
+  "helloasso_vaureoc": "https://www.helloasso.com/associations/vaure-oc",
+  "don": "https://www.helloasso.com/associations/calandreta-del-pastel/formulaires/2"
+}
