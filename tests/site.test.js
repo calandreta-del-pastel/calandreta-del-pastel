@@ -61,6 +61,29 @@ describe('site construit', () => {
     expect(existsSync(join(DIST, 'admin/config.yml'))).toBe(true);
   });
 
+  it("/admin permet de créer une page (collection « Nouvelles pages »)", () => {
+    const config = readFileSync(join(DIST, 'admin/config.yml'), 'utf8');
+    const bloc = config.split(/\n  - name: /).find((c) => c.startsWith('nouvelles_pages'));
+    expect(bloc, 'collection nouvelles_pages absente').toBeDefined();
+    expect(bloc).toContain('folder: src/content/pages');
+    expect(bloc).toContain('create: true');
+    expect(bloc).toMatch(/filter: \{ field: ajoutee, value: true \}/);
+  });
+
+  it('/admin permet de modifier le menu du haut (src/data/menu.json)', () => {
+    const config = readFileSync(join(DIST, 'admin/config.yml'), 'utf8');
+    expect(config).toContain('file: src/data/menu.json');
+  });
+
+  it('le menu du haut suit src/data/menu.json, dans le même ordre', () => {
+    const menu = JSON.parse(readFileSync(new URL('../src/data/menu.json', import.meta.url), 'utf8'));
+    const html = readFileSync(join(DIST, 'index.html'), 'utf8');
+    const nav = html.match(/<nav class="menu"[\s\S]*?<\/nav>/)[0].split('<details')[0];
+    const textes = [...nav.matchAll(/<a [^>]*>([^<]+)<\/a>/g)].map((m) => m[1]);
+    expect(menu.entrees.length).toBeGreaterThan(0);
+    expect(textes).toEqual(menu.entrees.map((e) => e.texte));
+  });
+
   it('la page Événements liste les événements de la saison', () => {
     const html = readFileSync(join(DIST, 'evenements/index.html'), 'utf8');
     for (const titre of ['Concert Nadau', 'Carnaval', 'Total Festum', 'Loto']) expect(html).toContain(titre);

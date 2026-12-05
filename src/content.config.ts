@@ -11,6 +11,7 @@ const pages = defineCollection({
       image: image().optional(),
       image_alt: z.string().optional(),
       archive: z.boolean().default(false), // publiée sous /archives/<nom>/
+      ajoutee: z.boolean().default(false), // page créée depuis /admin (« Nouvelles pages »)
       partenaires: z
         .array(z.object({ nom: z.string(), info: z.string().optional(), logo: image().optional(), lien: z.string().url().optional() }))
         .optional(),

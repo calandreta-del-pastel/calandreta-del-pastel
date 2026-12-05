@@ -5,19 +5,13 @@ import '../styles/global.css';
 import logo from '../assets/logo.png';
 import symbole from '../assets/symbole.png';
 import infos from '../data/infos.json';
+import menuSite from '../data/menu.json';
 import { lienSite } from '../lib/url.js';
 
 interface Props { titre: string; description?: string }
 const { titre, description = 'Calandreta del Pastèl, école immersive en occitan à Lavaur.' } = Astro.props;
 
-const menu = [
-  { texte: 'Accueil', lien: '/' },
-  { texte: 'Pédagogie', lien: '/pedagogie/' },
-  { texte: 'Asso et prix', lien: '/asso-et-prix/' },
-  { texte: 'Charte', lien: '/charte/' },
-  { texte: 'Événements', lien: '/evenements/' },
-  { texte: 'Contact', lien: '/contact/' },
-];
+const menu = menuSite.entrees; // modifiable dans /admin (« Menu du haut »)
 const archives = (await getCollection('pages', (p) => p.data.archive)).sort((a, b) => b.id.localeCompare(a.id));
 const ici = Astro.url.pathname;
 const titreComplet = titre === 'Accueil' ? 'Calandreta del Pastèl – école occitane à Lavaur' : `${titre} | Calandreta del Pastèl`;

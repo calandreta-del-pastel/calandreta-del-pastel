@@ -96,6 +96,42 @@ collections:
       - { name: evenements, label: Événements (texte d'introduction), file: src/content/pages/evenements/index.md, media_folder: '', public_folder: '', fields: *champs_page }
       - { name: contact, label: Contact (texte d'introduction), file: src/content/pages/contact/index.md, media_folder: '', public_folder: '', fields: *champs_page }
 
+  - name: nouvelles_pages
+    label: Nouvelles pages
+    label_singular: Page
+    description: "Pages créées ici. L'adresse de la page vient du titre (« Sorties scolaires » → /sorties-scolaires/). Pour la mettre dans le menu, ajoutez-la ensuite dans « Menu du haut »."
+    folder: src/content/pages
+    path: '{{slug}}/index'
+    slug: '{{titre}}'
+    identifier_field: titre
+    filter: { field: ajoutee, value: true }
+    media_folder: ''
+    public_folder: ''
+    create: true
+    fields:
+      - { name: titre, label: Titre }
+      - { name: ajoutee, label: Page ajoutée, widget: hidden, default: true }
+      - { name: description, label: Description pour Google, required: false }
+      - { name: image, label: Photo principale, widget: image, required: false }
+      - { name: image_alt, label: Description de la photo, required: false, hint: 'Pour les personnes malvoyantes.' }
+      - { name: body, label: Texte, widget: markdown }
+
+  - name: menu
+    label: Menu du haut
+    files:
+      - name: menu
+        label: Menu du haut
+        file: src/data/menu.json
+        fields:
+          - name: entrees
+            label: Entrées du menu
+            widget: list
+            summary: '{{fields.texte}} → {{fields.lien}}'
+            hint: "Glissez les entrées pour changer l'ordre. Le menu « Archives » et le bouton « Faire un don » s'ajoutent tout seuls à la fin."
+            fields:
+              - { name: texte, label: Texte affiché }
+              - { name: lien, label: Lien, hint: 'Adresse de la page, ex. /pedagogie/ ou /sorties-scolaires/ (ou un lien https://…). Un lien vers une page qui n’existe pas bloque la publication.' }
+
   - name: archives
     label: Archives
     label_singular: Page d'archive

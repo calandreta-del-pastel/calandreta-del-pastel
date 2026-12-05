@@ -24,15 +24,22 @@ L'événement passe tout seul dans « Déjà passés » le lendemain de sa date.
 - Adresse, téléphone, e-mails, horaires, liens HelloAsso / Instagram / Facebook : **Infos pratiques**.
 - Pour un lien vers une autre page du site, écrire par exemple `/contact/` ou `/evenements/`.
 
-## 4. Créer une page d'archive (ex. fête de fin d'année)
+## 4. Créer une page et changer le menu du haut
+
+1. **Nouvelles pages** → **Nouvelle page** : titre, texte, photo → **Enregistrer**. Son adresse vient du titre : « Sorties scolaires » donne `/sorties-scolaires/`.
+2. Pour la mettre dans le menu : **Menu du haut** → **Ajouter** une entrée (texte affiché + lien `/sorties-scolaires/`) → **Enregistrer**.
+
+Dans **Menu du haut**, on peut aussi renommer, retirer ou glisser les entrées pour changer l'ordre. Le menu « Archives » et le bouton « Faire un don » s'ajoutent tout seuls. Si un lien du menu pointe vers une page qui n'existe pas, le site n'est pas mis à jour (il garde l'ancienne version).
+
+## 5. Créer une page d'archive (ex. fête de fin d'année)
 
 **Archives** → **Nouvelle page d'archive** : titre, texte, photo, et éventuellement la liste des partenaires avec leurs logos. Elle apparaît dans le menu « Archives ».
 
-## 5. En cas de souci
+## 6. En cas de souci
 
 - Rien ne change après 5 minutes ? Une page est peut-être mal remplie (un champ obligatoire vide, une date invalide) : dans ce cas le site **n'est pas cassé**, il garde simplement l'ancienne version. Prévenir la commission communication.
 - Chaque enregistrement est gardé dans l'historique : on peut toujours revenir en arrière.
 
-## 6. Ajouter un parent éditeur
+## 7. Ajouter un parent éditeur
 
 Sur GitHub : dépôt `calandreta-del-pastel` → **Settings** → **Collaborators** → **Add people**, puis lui envoyer ce guide.
