@@ -8,7 +8,7 @@ https://charlautoia.github.io/calandreta-del-pastel/
 - `src/content/pages/<nom>/index.md` : une page = un dossier (texte Markdown + ses images). `archive: true` → publiée sous `/archives/<nom>/`.
 - `src/content/evenements/<date>-<titre>/index.md` : un événement = un dossier (frontmatter + `affiche`).
 - `src/data/infos.json` : adresse, téléphone, e-mails, horaires, liens (pied de page, contact).
-- `src/data/menu.json` : entrées du menu du haut (modifiables dans /admin) ; Archives et « Faire un don » sont ajoutés par `Base.astro`.
+- `src/data/menu.json` : entrées du menu du haut (modifiables dans /admin), chacune `{texte, page}` où `page` = dossier de la page (choisi dans une liste via la collection cachée `toutes_pages`) ; Archives et « Faire un don » sont ajoutés par `Base.astro`.
 - Pages créées depuis /admin (« Nouvelles pages ») : `ajoutee: true` dans leur frontmatter, publiées sous `/<nom>/`.
 - `src/content.config.ts` : schéma des contenus. **Tout champ ajouté ici doit l'être aussi dans `public/admin/config.yml`** (et inversement), sinon l'interface d'édition et le site divergent.
 - `src/lib/` : logique testée (tri des événements, préfixe des liens internes).

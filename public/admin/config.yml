@@ -130,11 +130,22 @@ collections:
           - name: entrees
             label: Entrées du menu
             widget: list
-            summary: '{{fields.texte}} → {{fields.lien}}'
+            summary: '{{fields.texte}}'
             hint: "Glissez les entrées pour changer l'ordre. Le menu « Archives » et le bouton « Faire un don » s'ajoutent tout seuls à la fin."
             fields:
               - { name: texte, label: Texte affiché }
-              - { name: lien, label: Lien, hint: 'Adresse de la page, ex. /pedagogie/ ou /sorties-scolaires/ (ou un lien https://…). Un lien vers une page qui n’existe pas bloque la publication.' }
+              - { name: page, label: Page, widget: relation, collection: toutes_pages, value_field: '{{slug}}', display_fields: [titre], search_fields: [titre], hint: 'Choisissez la page dans la liste.' }
+
+  # Liste de toutes les pages, cachée : sert seulement au choix de la page dans « Menu du haut ».
+  - name: toutes_pages
+    label: Toutes les pages
+    folder: src/content/pages
+    path: '{{slug}}/index'
+    identifier_field: titre
+    hide: true
+    create: false
+    fields:
+      - { name: titre, label: Titre }
 
   - name: archives
     label: Archives

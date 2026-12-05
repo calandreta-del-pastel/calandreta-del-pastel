@@ -2,27 +2,27 @@
   "entrees": [
     {
       "texte": "Accueil",
-      "lien": "/"
+      "page": "accueil"
     },
     {
       "texte": "Pédagogie",
-      "lien": "/pedagogie/"
+      "page": "pedagogie"
     },
     {
       "texte": "Asso et prix",
-      "lien": "/asso-et-prix/"
+      "page": "asso-et-prix"
     },
     {
       "texte": "Charte",
-      "lien": "/charte/"
+      "page": "charte"
     },
     {
       "texte": "Événements",
-      "lien": "/evenements/"
+      "page": "evenements"
     },
     {
       "texte": "Contact",
-      "lien": "/contact/"
+      "page": "contact"
     }
   ]
 }

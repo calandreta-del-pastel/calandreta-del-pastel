@@ -27,9 +27,9 @@ L'événement passe tout seul dans « Déjà passés » le lendemain de sa date.
 ## 4. Créer une page et changer le menu du haut
 
 1. **Nouvelles pages** → **Nouvelle page** : titre, texte, photo → **Enregistrer**. Son adresse vient du titre : « Sorties scolaires » donne `/sorties-scolaires/`.
-2. Pour la mettre dans le menu : **Menu du haut** → **Ajouter** une entrée (texte affiché + lien `/sorties-scolaires/`) → **Enregistrer**.
+2. Pour la mettre dans le menu : **Menu du haut** → **Ajouter** une entrée : le texte affiché, puis la page choisie dans la liste → **Enregistrer**.
 
-Dans **Menu du haut**, on peut aussi renommer, retirer ou glisser les entrées pour changer l'ordre. Le menu « Archives » et le bouton « Faire un don » s'ajoutent tout seuls. Si un lien du menu pointe vers une page qui n'existe pas, le site n'est pas mis à jour (il garde l'ancienne version).
+Dans **Menu du haut**, on peut aussi renommer, retirer ou glisser les entrées pour changer l'ordre. Le menu « Archives » et le bouton « Faire un don » s'ajoutent tout seuls. Supprimer une page la retire aussi du menu.
 
 ## 5. Créer une page d'archive (ex. fête de fin d'année)
 

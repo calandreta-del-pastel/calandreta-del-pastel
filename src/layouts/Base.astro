@@ -11,8 +11,12 @@ import { lienSite } from '../lib/url.js';
 interface Props { titre: string; description?: string }
 const { titre, description = 'Calandreta del Pastèl, école immersive en occitan à Lavaur.' } = Astro.props;
 
-const menu = menuSite.entrees; // modifiable dans /admin (« Menu du haut »)
 const archives = (await getCollection('pages', (p) => p.data.archive)).sort((a, b) => b.id.localeCompare(a.id));
+// Menu modifiable dans /admin (« Menu du haut ») : chaque entrée désigne une page par son dossier.
+const menu = menuSite.entrees.map(({ texte, page }) => ({
+  texte,
+  lien: page === 'accueil' ? '/' : archives.some((a) => a.id === page) ? `/archives/${page}/` : `/${page}/`,
+}));
 const ici = Astro.url.pathname;
 const titreComplet = titre === 'Accueil' ? 'Calandreta del Pastèl – école occitane à Lavaur' : `${titre} | Calandreta del Pastèl`;
 ---

@@ -80,13 +80,27 @@ describe('site construit', () => {
     expect(config).toContain('file: src/data/menu.json');
   });
 
-  it('le menu du haut suit src/data/menu.json, dans le même ordre', () => {
+  it('dans /admin, la page du menu se choisit dans une liste (toutes les pages)', () => {
+    const config = readFileSync(join(DIST, 'admin/config.yml'), 'utf8');
+    const toutes = config.split(/\n  - name: /).find((c) => c.startsWith('toutes_pages'));
+    expect(toutes, 'collection toutes_pages absente').toBeDefined();
+    expect(toutes).toContain('folder: src/content/pages');
+    expect(toutes).toContain('hide: true');
+    const menu = config.split(/\n  - name: /).find((c) => c.startsWith('menu'));
+    expect(menu).toMatch(/name: page, label: [^}]*widget: relation, collection: toutes_pages/);
+  });
+
+  it('le menu du haut suit src/data/menu.json, dans le même ordre, avec le lien de chaque page', () => {
     const menu = JSON.parse(readFileSync(new URL('../src/data/menu.json', import.meta.url), 'utf8'));
     const html = readFileSync(join(DIST, 'index.html'), 'utf8');
     const nav = html.match(/<nav class="menu"[\s\S]*?<\/nav>/)[0].split('<details')[0];
-    const textes = [...nav.matchAll(/<a [^>]*>([^<]+)<\/a>/g)].map((m) => m[1]);
+    const liens = [...nav.matchAll(/<a href="([^"]+)"[^>]*>([^<]+)<\/a>/g)].map((m) => ({ href: m[1], texte: m[2] }));
     expect(menu.entrees.length).toBeGreaterThan(0);
-    expect(textes).toEqual(menu.entrees.map((e) => e.texte));
+    expect(liens.map((l) => l.texte)).toEqual(menu.entrees.map((e) => e.texte));
+    menu.entrees.forEach((e, i) => {
+      if (e.page === 'accueil') expect(liens[i].href).toBe(BASE);
+      else expect(liens[i].href).toMatch(new RegExp(`/${e.page}/$`));
+    });
   });
 
   it('la page Événements liste les événements de la saison', () => {
