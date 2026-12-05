@@ -8,12 +8,22 @@ Pas besoin de savoir coder : tout se fait depuis un navigateur (Chrome, Edge ou 
 2. Ouvrir https://charlautoia.github.io/calandreta-del-pastel/admin/
 3. Cliquer **« Se connecter avec un jeton d'accès »**, suivre le lien proposé vers GitHub, cliquer **Generate token** en bas de page, copier le jeton et le coller dans la fenêtre.
    Le navigateur s'en souvient : on ne le fait qu'une fois par ordinateur. Ne jamais envoyer ce jeton à quelqu'un.
+   Si vous créez le jeton vous-même (« Fine-grained token »), donnez-lui accès au dépôt `calandreta-del-pastel` avec **Contents** et **Pull requests** en *Read and write* (sans « Pull requests », les brouillons ne marchent pas).
+
+## Brouillon ou publication directe
+
+Le bouton d'enregistrement a deux choix :
+
+- **Enregistrer** : la modification est gardée en **brouillon**, le site en ligne ne change pas. On la retrouve dans **Flux éditorial** (en haut de `/admin`), d'où l'on peut la reprendre, la **publier**, ou la jeter (**Supprimer les modifications non publiées**).
+- **Enregistrer et publier** (petite flèche à côté d'Enregistrer) : en ligne tout de suite, pour une petite correction.
+
+Une fois publiée, la modification est en ligne 1 à 2 minutes plus tard.
 
 ## 2. Ajouter un événement
 
 1. Menu **Événements** → **Nouvel événement**.
 2. Remplir le titre, la date, le lieu ; ajouter l'affiche (glisser l'image) ; coller le lien HelloAsso s'il y en a un.
-3. Cliquer **Enregistrer**. Le site est à jour 1 à 2 minutes plus tard.
+3. Cliquer **Enregistrer et publier** (ou **Enregistrer** pour un brouillon à publier plus tard).
 
 L'événement passe tout seul dans « Déjà passés » le lendemain de sa date. Pour retirer un vieil événement : l'ouvrir puis **Supprimer**.
 

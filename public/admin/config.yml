@@ -12,6 +12,13 @@ backend:
     uploadMedia: 'Ajout image « {{path}} »'
     deleteMedia: 'Suppression image « {{path}} »'
 
+# Brouillons : « Enregistrer » garde la modification hors ligne (pull request en brouillon sur GitHub),
+# « Publier » la met en ligne ; « Enregistrer et publier » pour une petite correction sans brouillon.
+publish_mode:
+  type: editorial_workflow
+  stages: [draft]
+  direct_publish: true
+
 site_url: https://charlautoia.github.io/calandreta-del-pastel/
 display_url: https://charlautoia.github.io/calandreta-del-pastel/
 locale: fr

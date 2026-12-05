@@ -75,6 +75,14 @@ describe('site construit', () => {
     expect(config).toMatch(/media_libraries:\s*\n\s+stock_assets: false/);
   });
 
+  it('/admin enregistre en brouillon (2 étapes) avec « Enregistrer et publier »', () => {
+    const config = readFileSync(join(DIST, 'admin/config.yml'), 'utf8');
+    const bloc = config.match(/^publish_mode:\n((?:  .*\n)+)/m)?.[1] ?? '';
+    expect(bloc).toContain('type: editorial_workflow');
+    expect(bloc).toContain('stages: [draft]');
+    expect(bloc).toContain('direct_publish: true');
+  });
+
   it('/admin permet de modifier le menu du haut (src/data/menu.json)', () => {
     const config = readFileSync(join(DIST, 'admin/config.yml'), 'utf8');
     expect(config).toContain('file: src/data/menu.json');
