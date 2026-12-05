@@ -1,10 +1,32 @@
 {
   "entrees": [
-    { "texte": "Accueil", "lien": "/" },
-    { "texte": "Pédagogie", "lien": "/pedagogie/" },
-    { "texte": "Asso et prix", "lien": "/asso-et-prix/" },
-    { "texte": "Charte", "lien": "/charte/" },
-    { "texte": "Événements", "lien": "/evenements/" },
-    { "texte": "Contact", "lien": "/contact/" }
+    {
+      "texte": "Accueil",
+      "lien": "/"
+    },
+    {
+      "texte": "Pédagogie",
+      "lien": "/pedagogie/"
+    },
+    {
+      "texte": "Asso et prix",
+      "lien": "/asso-et-prix/"
+    },
+    {
+      "texte": "Charte",
+      "lien": "/charte/"
+    },
+    {
+      "texte": "Événements",
+      "lien": "/evenements/"
+    },
+    {
+      "texte": "Contact",
+      "lien": "/contact/"
+    },
+    {
+      "texte": "test",
+      "lien": "/test/"
+    }
   ]
 }
