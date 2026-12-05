@@ -2,7 +2,6 @@
 titre: page test
 ajoutee: true
 description: aaaaaaaaaaaa
-image: https://picsum.photos/id/702/1920/1280.webp
 image_alt: desdript pjoojk
 ---
 

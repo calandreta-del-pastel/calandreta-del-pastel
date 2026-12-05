@@ -70,6 +70,11 @@ describe('site construit', () => {
     expect(bloc).toMatch(/filter: \{ field: ajoutee, value: true \}/);
   });
 
+  it("/admin ne propose pas la banque de photos (images au hasard d'un autre site)", () => {
+    const config = readFileSync(join(DIST, 'admin/config.yml'), 'utf8');
+    expect(config).toMatch(/media_libraries:\s*\n\s+stock_assets: false/);
+  });
+
   it('/admin permet de modifier le menu du haut (src/data/menu.json)', () => {
     const config = readFileSync(join(DIST, 'admin/config.yml'), 'utf8');
     expect(config).toContain('file: src/data/menu.json');

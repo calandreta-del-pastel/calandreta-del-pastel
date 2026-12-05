@@ -20,6 +20,10 @@ locale: fr
 media_folder: src/assets
 public_folder: ''
 
+# Pas de banque de photos : seulement des images envoyées depuis l'ordinateur.
+media_libraries:
+  stock_assets: false
+
 slug:
   encoding: ascii
   clean_accents: true
