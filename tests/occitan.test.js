@@ -8,9 +8,12 @@ import menu from '../src/data/menu.json';
 
 const CONTENU = new URL('../src/content/', import.meta.url).pathname.replace(/^\/([A-Z]:)/, '$1');
 
+// Les adresses postales ne se traduisent pas (demande de Charles) : on les retire avant de chercher les fautes.
+const ADRESSE = /(\d+ av\.|Allées) [^",\n]*, Lavaur/g;
+
 const fichiersOc = readdirSync(CONTENU, { recursive: true })
   .filter((f) => String(f).endsWith('index.oc.md'))
-  .map((f) => [String(f), readFileSync(join(CONTENU, String(f)), 'utf8')]);
+  .map((f) => [String(f), readFileSync(join(CONTENU, String(f)), 'utf8').replace(ADRESSE, '')]);
 
 const textesOc = [
   ...fichiersOc,
@@ -25,7 +28,6 @@ const FAUTES = [
   [/\blaic/i, 'laïc'],
   [/\betc\b/i, "rien (votz.eu ne lit pas « etc. »)"],
   [/Técou/, 'Tecon'],
-  [/\bav\./, 'avenguda'],
 ];
 
 describe('textes occitans', () => {
