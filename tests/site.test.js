@@ -147,6 +147,12 @@ describe('site construit', () => {
     }
     for (const son of ['calandreta-del-pastel.mp3', 'nostra-escola.mp3']) expect(existsSync(join(DIST, 'sons', son)), son).toBe(true);
   });
+  it("la page Pédagogie fait entendre « Pedagogia » à côté de son titre", () => {
+    for (const page of ['pedagogie/index.html', 'oc/pedagogie/index.html']) {
+      expect(readFileSync(join(DIST, page), 'utf8'), page).toMatch(new RegExp(`<h1>[^<]*<button [^>]*class="son"[^>]*data-son="${BASE}sons/pedagogia\.wav"`));
+    }
+    expect(existsSync(join(DIST, 'sons', 'pedagogia.wav'))).toBe(true);
+  });
 
   it("l'interface d'édition /admin est publiée", () => {
     expect(existsSync(join(DIST, 'admin/index.html'))).toBe(true);
@@ -260,9 +266,11 @@ describe('site construit', () => {
     for (const titre of ['Concert Nadau', 'Carnaval', 'Total Festum', 'Loto']) expect(html).toContain(titre);
   });
 
-  it("la page Événements propose l'audio juste après son premier paragraphe, dans les deux langues", () => {
+  it("la page Événements propose l'audio par un haut-parleur au bout de son premier paragraphe (pas de lecteur), dans les deux langues", () => {
     for (const page of ['evenements/index.html', 'oc/evenements/index.html']) {
-      expect(readFileSync(join(DIST, page), 'utf8'), page).toMatch(new RegExp(`<h2[^>]*>[^<]*</h2>\\s*<p>[^<]*</p>\\s*(?:<p>)?<audio controls preload="none" src="${BASE}sons/evenements\\.wav"></audio>`));
+      const html = readFileSync(join(DIST, page), 'utf8');
+      expect(html, page).toMatch(new RegExp(`<h2[^>]*>[^<]*</h2>\\s*<p>[^<]*<button [^>]*class="son"[^>]*data-son="${BASE}sons/evenements\\.wav"`));
+      expect(html, page).not.toContain('<audio');
     }
     expect(existsSync(join(DIST, 'sons', 'evenements.wav'))).toBe(true);
   });

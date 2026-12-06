@@ -12,9 +12,11 @@ const { page, langue = 'fr' } = Astro.props;
 const { donnees, traduit, texte } = await enVersion('pages', page, langue);
 const { Content } = await render(texte);
 const { titre, description, image, image_alt, partenaires } = donnees;
+// Prononciation en occitan à côté du titre (fichiers de public/sons/), par dossier de page.
+const SONS: Record<string, { fichier: string; texte: string }> = { pedagogie: { fichier: 'pedagogia.wav', texte: 'Pedagogia' } };
 ---
 <Base titre={titre} description={description} langue={langue} traduit={traduit}>
-  <Bandeau titre={titre} image={image} alt={image_alt} />
+  <Bandeau titre={titre} image={image} alt={image_alt} son={SONS[page.id]} langue={langue} />
   <div class="prose texte"><TexteEnLangue langue={langue}><Content /></TexteEnLangue></div>
   {partenaires && (
     <ul class="partenaires">

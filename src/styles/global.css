@@ -47,6 +47,7 @@ h4 { font-size: 1.1rem; margin-bottom: 0.25rem; }
 .son:hover, .son:focus-visible { background: #0001; }
 .marque { display: flex; align-items: center; }
 .marque .son { font-size: 1.75rem; color: var(--vert-fonce); }
+.prose .son { font-size: 1.6em; color: var(--vert-fonce); } /* haut-parleur dans un texte : bien visible */
 .pas-traduit { background: var(--sable); border-radius: .5rem; padding: .5rem 1rem; margin: 1rem 0 0; font-style: italic; }
 .lien-evitement:focus { left: 1rem; top: 1rem; background: #fff; padding: .5rem 1rem; z-index: 10; }
 
