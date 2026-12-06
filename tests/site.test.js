@@ -121,6 +121,12 @@ describe('site construit', () => {
     }
   });
 
+  it("en occitan, la Charte renvoie au texte officiel de la Confédération au lieu d'une traduction maison", () => {
+    const html = readFileSync(join(DIST, 'oc/charte/index.html'), 'utf8');
+    expect(html).toContain('href="https://calandreta.org/oc/carta-de-las-calandretas/"');
+    expect(html).not.toContain('1.1.');
+  });
+
   it("l'interface d'édition /admin est publiée", () => {
     expect(existsSync(join(DIST, 'admin/index.html'))).toBe(true);
     expect(existsSync(join(DIST, 'admin/config.yml'))).toBe(true);
