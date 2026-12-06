@@ -5,7 +5,7 @@ Pas besoin de savoir coder : tout se fait depuis un navigateur (Chrome, Edge ou 
 ## 1. Se connecter (la première fois)
 
 1. Avoir un compte GitHub (gratuit) et avoir été ajouté au projet par un parent déjà éditeur.
-2. Ouvrir https://calandreta-del-pastel.github.io/calandreta-del-pastel/admin/
+2. Ouvrir https://calandreta-del-pastel.fr/admin/
 3. Cliquer **« Se connecter avec un jeton d'accès »**, suivre le lien proposé vers GitHub, cliquer **Generate token** en bas de page, copier le jeton et le coller dans la fenêtre.
    Le navigateur s'en souvient : on ne le fait qu'une fois par ordinateur. Ne jamais envoyer ce jeton à quelqu'un.
    Si vous créez le jeton vous-même (« Fine-grained token »), donnez-lui accès au dépôt `calandreta-del-pastel` avec **Contents** et **Pull requests** en *Read and write* (sans « Pull requests », les brouillons ne marchent pas).

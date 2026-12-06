@@ -2,12 +2,11 @@
 import { defineConfig } from 'astro/config';
 import { rehypeLiensSite } from './src/lib/url.js';
 
-// Copie de test publiée sur GitHub Pages (sous-chemin /calandreta-del-pastel/).
-// Pour le domaine définitif : site 'https://calandreta-del-pastel.fr' et retirer base.
-const base = '/calandreta-del-pastel';
+// Publié sur GitHub Pages sous le domaine calandreta-del-pastel.fr (à la racine).
+const base = '/';
 
 export default defineConfig({
-  site: 'https://calandreta-del-pastel.github.io',
+  site: 'https://calandreta-del-pastel.fr',
   base,
   trailingSlash: 'always',
   markdown: { rehypePlugins: [rehypeLiensSite({ base })] },

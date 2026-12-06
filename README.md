@@ -2,8 +2,8 @@
 
 Copie hors Wix du site de l'école, modifiable depuis un navigateur.
 
-- Site : https://calandreta-del-pastel.github.io/calandreta-del-pastel/
-- Modifier le site : https://calandreta-del-pastel.github.io/calandreta-del-pastel/admin/ (voir [GUIDE-EDITION.md](GUIDE-EDITION.md))
+- Site : https://calandreta-del-pastel.fr/
+- Modifier le site : https://calandreta-del-pastel.fr/admin/ (voir [GUIDE-EDITION.md](GUIDE-EDITION.md))
 
 ## Développer en local
 

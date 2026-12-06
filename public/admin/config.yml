@@ -19,8 +19,8 @@ publish_mode:
   stages: [draft]
   direct_publish: true
 
-site_url: https://calandreta-del-pastel.github.io/calandreta-del-pastel/
-display_url: https://calandreta-del-pastel.github.io/calandreta-del-pastel/
+site_url: https://calandreta-del-pastel.fr/
+display_url: https://calandreta-del-pastel.fr/
 locale: fr
 
 # Images par défaut ; chaque page/événement range les siennes dans son propre dossier.

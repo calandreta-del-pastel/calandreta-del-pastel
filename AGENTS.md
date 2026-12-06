@@ -2,7 +2,7 @@
 
 Copie de test, hors Wix, du site de l'école (le site officiel reste https://cominfocompastel.wixsite.com/calandretadelpastel).
 Site statique **Astro 5** + interface d'édition **Sveltia CMS** (`/admin`), publié par GitHub Actions sur GitHub Pages :
-https://calandreta-del-pastel.github.io/calandreta-del-pastel/
+https://calandreta-del-pastel.fr/ (domaine chez OVH : 4 enregistrements A vers GitHub Pages, CNAME www vers calandreta-del-pastel.github.io ; domaine déclaré dans Settings → Pages du dépôt)
 
 ## Où est quoi
 - `src/content/pages/<nom>/index.md` : une page = un dossier (texte Markdown + ses images). `archive: true` → publiée sous `/archives/<nom>/`.
@@ -30,4 +30,4 @@ https://calandreta-del-pastel.github.io/calandreta-del-pastel/
 
 ## Passage en version définitive
 Fait : dépôt dans l'organisation GitHub `calandreta-del-pastel` (un test vérifie que `site`/`base` d'`astro.config.mjs` et `repo`/`site_url` de `public/admin/config.yml` concordent).
-Reste à faire : connexion OAuth (sveltia-cms-auth sur Cloudflare Workers, retirer `auth_methods: [token]`), DNS OVH de `calandreta-del-pastel.fr` vers GitHub Pages.
+Reste à faire : connexion OAuth (sveltia-cms-auth sur Cloudflare Workers, retirer `auth_methods: [token]`).
