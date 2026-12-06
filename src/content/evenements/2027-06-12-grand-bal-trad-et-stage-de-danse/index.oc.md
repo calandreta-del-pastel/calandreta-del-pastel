@@ -1,6 +1,6 @@
 ---
 titre: "Grand Bal Trad e estagi de dança"
-lieu: "Hala d'Occitània, Lavaur"
+lieu: "Hala d'Occitània, La Vaur"
 ---
 
 L'associacion VauréOC, en sosten a la Calandreta del Pastèl, presenta son Grand Bal Trad amb **Foin**, **Rémi Geffroy** e **Groove Factory**.

@@ -1,12 +1,12 @@
 ---
 titre: Total Festum 2025 – En esperar l'estiu
-description: Archiu – festenal En esperar l'estiu, los 17 e 18 de mai de 2025 al jardin de l'Avescat a Lavaur.
+description: Archiu – festenal En esperar l'estiu, los 17 e 18 de mai de 2025 al jardin de l'Avescat a La Vaur.
 image_alt: Afica del festenal En esperar l'estiu 2025
 ---
 
 Lo festenal **En esperar l'estiu** torna per una 3ena edicion familiala !
 
-Del dissabte 17 de mai a 16 h al dimenge 18 de mai a 18 h : concèrts, espectacles pels mainatges e la familha, bal, talhièrs… Venètz nombroses partejar aquela dimenjada totjorn tan festiva e conviventa al jardin de l'Avescat a Lavaur.
+Del dissabte 17 de mai a 16 h al dimenge 18 de mai a 18 h : concèrts, espectacles pels mainatges e la familha, bal, talhièrs… Venètz nombroses partejar aquela dimenjada totjorn tan festiva e conviventa al jardin de l'Avescat a La Vaur.
 
 ## Tombòla
 

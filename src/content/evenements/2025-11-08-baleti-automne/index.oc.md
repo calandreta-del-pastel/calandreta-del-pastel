@@ -1,4 +1,4 @@
 ---
 titre: "Balèti d'auton"
-lieu: "Hala dels grans, Lavaur"
+lieu: "Hala dels grans, La Vaur"
 ---

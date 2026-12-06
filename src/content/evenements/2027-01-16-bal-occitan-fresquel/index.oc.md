@@ -1,6 +1,6 @@
 ---
 titre: "Balèti occitan amb Fresquel"
-lieu: "Hala d'Occitània, Lavaur"
+lieu: "Hala d'Occitània, La Vaur"
 ---
 
 La Calandreta del Pastèl vos dona rendètz-vos a la Hala d'Occitània per un balèti amb lo grop audenc Fresquel !

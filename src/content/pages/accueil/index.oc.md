@@ -1,9 +1,9 @@
 ---
 titre: Acuèlh
-description: Calandreta del Pastèl, escòla mairala e primària immersiva en occitan a Lavaur (Tarn).
+description: Calandreta del Pastèl, escòla mairala e primària immersiva en occitan a La Vaur (Tarn).
 image_alt: Bricolatges colorats fachs pels mainatges
 points:
-  - texte: Calandreta de Lavaur
+  - texte: Calandreta de La Vaur
     lien: /charte/
   - texte: Mairala e primària
   - texte: Immersiva en occitan
@@ -16,7 +16,7 @@ points:
 
 ## Qu'es aquò una Calandreta ?
 
-Calandreta – en occitan, pichona alauseta – son d'escòlas associativas laicas bilingüas francés-occitan. La metòde practicada es la de l'immersion lingüistica precoça. La pedagogia i es activa, inspirada de las tecnicas Freinet, per acompanhar l'enfant cap a l'autonomia, lo partatge e la ciutadanetat. Jos contracte d'associacion amb l'Estat, los regents seguisson los programas oficials de l'Educacion Nacionala e son inspectats coma los de l'ensenhament public. La primièra calandreta foguèt creada a Pau en 1980. Uèi, la Confederacion Calandreta, que recampa 6 federacions (Aquitània, Auvèrnhe, Lemosin, Lengadòc, Miègjorn-Pirenèus, Provença), acamp 72 establiments dins 19 departaments : 67 escòlas, 4 collègis e 1 licèu. En tot, gaireben 4000 mainatges escolarizats, mai de 220 regents e mai de 300 emplegats non ensenhaires.
+Calandreta – en occitan, pichona alauseta – son d'escòlas associativas laïcas bilingüas francés-occitan. La metòde practicada es la de l'immersion lingüistica precoça. La pedagogia i es activa, inspirada de las tecnicas Freinet, per acompanhar l'enfant cap a l'autonomia, lo partatge e la ciutadanetat. Jos contracte d'associacion amb l'Estat, los regents seguisson los programas oficials de l'Educacion Nacionala e son inspectats coma los de l'ensenhament public. La primièra calandreta foguèt creada a Pau en 1980. Uèi, la Confederacion Calandreta, que recampa 6 federacions (Aquitània, Auvèrnhe, Lemosin, Lengadòc, Miègjorn-Pirenèus, Provença), acamp 72 establiments dins 19 departaments : 67 escòlas, 4 collègis e 1 licèu. En tot, gaireben 4000 mainatges escolarizats, mai de 220 regents e mai de 300 emplegats non ensenhaires.
 
 Dobèrts a totes, los establiments Calandreta vivon de la participacion dels parents a totes los nivèls. Acompanhan lo desvolopament de l'escòla e s'associan als regents per menar los projèctes pedagogics.
 
@@ -30,7 +30,7 @@ Lo trabalh individual e lo trabalh cooperatiu son sollicitats cadun son torn. Lo
 
 ## Documentari sonòr : « Calandreta, l'école occitane »
 
-En mai de 2024, Résonance Sonore venguèt enregistrar a la Calandreta de Lavaur : una emission sus l'immersion en occitan e la pedagogia institucionala, realizada per Marie Cheneval (en francés).
+En mai de 2024, Résonance Sonore venguèt enregistrar a la Calandreta de La Vaur : una emission sus l'immersion en occitan e la pedagogia institucionala, realizada per Marie Cheneval (en francés).
 
 <audio controls preload="none" src="https://resonance-sonore.fr/wp-content/uploads/2024/05/2024_Mai_2_Calandreta_Cheneval.mp3"></audio>
 

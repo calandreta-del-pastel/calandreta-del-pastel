@@ -54,7 +54,7 @@ Las calandretas son d'escòlas gratuitas, per que lo mai de mond ne pòscan prof
 
 Info : pels mainatges de mens de 6 ans, los fraisses de gardariá dobrisson drech a un crèdit d'impòst de 50 %.
 
-**Cantina :** 4,20 € / repais (forfèt de la cosina centrala de Lavaur)
+**Cantina :** 4,20 € / repais (forfèt de la cosina centrala de La Vaur)
 
 **Fraisses pedagogics :** de 55 € a 65 € / an e per enfant segon lo quocient familial.
 
@@ -62,6 +62,6 @@ L'adesion obligatòria a las doas associacions de l'escòla, Calandreta del Past
 
 ## VauréOC, l'associacion culturala de la Calandreta del Pastèl
 
-Un burèu independent es elegit e a per mission de far viure la cultura occitana en organizant una seguida d'eveniments dins lo país : festenal, concèrts, balèti, projeccions, etc.
+Un burèu independent es elegit e a per mission de far viure la cultura occitana en organizant una seguida d'eveniments dins lo país : festenal, concèrts, balètis e projeccions.
 
 Es tanben per cadun l'escasença de descobrir o d'aprigondir tota la riquesa de la cultura occitana, ont se cultiva lo paratge (egalitat / tolerància) e la convivéncia (viure amassa).

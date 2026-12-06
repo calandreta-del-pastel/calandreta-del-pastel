@@ -1,4 +1,4 @@
 ---
 titre: "Total Festum"
-lieu: "Jardin de l'Avescat, Lavaur"
+lieu: "Jardin de l'Avescat, La Vaur"
 ---

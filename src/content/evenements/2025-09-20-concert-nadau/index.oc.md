@@ -1,4 +1,4 @@
 ---
 titre: "Concèrt de Nadau"
-lieu: "Hala d'Occitània, Lavaur"
+lieu: "Hala d'Occitània, La Vaur"
 ---

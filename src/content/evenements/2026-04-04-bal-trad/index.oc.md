@@ -1,4 +1,4 @@
 ---
 titre: "Bal trad"
-lieu: "Hala d'Occitània, Lavaur"
+lieu: "Hala d'Occitània, La Vaur"
 ---
