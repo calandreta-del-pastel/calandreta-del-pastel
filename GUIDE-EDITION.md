@@ -5,7 +5,7 @@ Pas besoin de savoir coder : tout se fait depuis un navigateur (Chrome, Edge ou 
 ## 1. Se connecter (la première fois)
 
 1. Avoir un compte GitHub (gratuit) et avoir été ajouté au projet par un parent déjà éditeur.
-2. Ouvrir https://charlautoia.github.io/calandreta-del-pastel/admin/
+2. Ouvrir https://calandreta-del-pastel.github.io/calandreta-del-pastel/admin/
 3. Cliquer **« Se connecter avec un jeton d'accès »**, suivre le lien proposé vers GitHub, cliquer **Generate token** en bas de page, copier le jeton et le coller dans la fenêtre.
    Le navigateur s'en souvient : on ne le fait qu'une fois par ordinateur. Ne jamais envoyer ce jeton à quelqu'un.
    Si vous créez le jeton vous-même (« Fine-grained token »), donnez-lui accès au dépôt `calandreta-del-pastel` avec **Contents** et **Pull requests** en *Read and write* (sans « Pull requests », les brouillons ne marchent pas).
@@ -52,4 +52,10 @@ Dans **Menu du haut**, on peut aussi renommer, retirer ou glisser les entrées p
 
 ## 7. Ajouter un parent éditeur
 
-Sur GitHub : dépôt `calandreta-del-pastel` → **Settings** → **Collaborators** → **Add people**, puis lui envoyer ce guide.
+Le parent se crée un compte GitHub gratuit (avec son adresse perso), puis un propriétaire de l'organisation, sur https://github.com/orgs/calandreta-del-pastel/people :
+
+1. **Invite member** → pseudo GitHub du parent → rôle **Member** ; il accepte l'invitation reçue par e-mail.
+2. Le mettre dans l'équipe **Éditeurs** (onglet **Teams**), qui a le droit **Write** sur le dépôt `calandreta-del-pastel`.
+3. Lui envoyer ce guide.
+
+Pour retirer quelqu'un : **People** → son nom → **Remove from organization**.

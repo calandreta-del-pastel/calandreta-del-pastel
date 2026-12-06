@@ -2,7 +2,7 @@
 # Chaque « Enregistrer » crée un commit sur GitHub, le site se republie tout seul en 1 à 2 minutes.
 backend:
   name: github
-  repo: charlautoia/calandreta-del-pastel
+  repo: calandreta-del-pastel/calandreta-del-pastel
   branch: main
   auth_methods: [token] # test : connexion par jeton GitHub ; OAuth à monter pour la version définitive
   commit_messages:
@@ -19,8 +19,8 @@ publish_mode:
   stages: [draft]
   direct_publish: true
 
-site_url: https://charlautoia.github.io/calandreta-del-pastel/
-display_url: https://charlautoia.github.io/calandreta-del-pastel/
+site_url: https://calandreta-del-pastel.github.io/calandreta-del-pastel/
+display_url: https://calandreta-del-pastel.github.io/calandreta-del-pastel/
 locale: fr
 
 # Images par défaut ; chaque page/événement range les siennes dans son propre dossier.

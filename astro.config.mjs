@@ -7,7 +7,7 @@ import { rehypeLiensSite } from './src/lib/url.js';
 const base = '/calandreta-del-pastel';
 
 export default defineConfig({
-  site: 'https://charlautoia.github.io',
+  site: 'https://calandreta-del-pastel.github.io',
   base,
   trailingSlash: 'always',
   markdown: { rehypePlugins: [rehypeLiensSite({ base })] },

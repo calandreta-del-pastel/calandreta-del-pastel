@@ -75,6 +75,15 @@ describe('site construit', () => {
     expect(config).toMatch(/media_libraries:\s*\n\s+stock_assets: false/);
   });
 
+  it("/admin et le site pointent vers le dépôt et l'adresse de l'organisation", () => {
+    const admin = readFileSync(join(DIST, 'admin/config.yml'), 'utf8');
+    const adresse = `${config.site}${BASE}`;
+    expect(adresse).toBe('https://calandreta-del-pastel.github.io/calandreta-del-pastel/');
+    expect(admin).toMatch(/^\s+repo: calandreta-del-pastel\/calandreta-del-pastel$/m);
+    expect(admin).toContain(`site_url: ${adresse}`);
+    expect(admin).toContain(`display_url: ${adresse}`);
+  });
+
   it('/admin enregistre en brouillon (2 étapes) avec « Enregistrer et publier »', () => {
     const config = readFileSync(join(DIST, 'admin/config.yml'), 'utf8');
     const bloc = config.match(/^publish_mode:\n((?:  .*\n)+)/m)?.[1] ?? '';
