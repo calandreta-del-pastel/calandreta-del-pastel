@@ -21,6 +21,10 @@ https://calandreta-del-pastel.github.io/calandreta-del-pastel/
 - `npm test` = build + Vitest sur `dist/` (pages présentes, aucun lien ni image cassé, `/admin` publié). Le workflow le lance avant chaque publication.
 - Le site est reconstruit chaque nuit (cron) pour que les événements passés changent de rubrique.
 
+## Publications Facebook / Instagram
+- Textes rédigés à partir des événements et des pages du site, sans rien inventer (l'école n'est ni « gratuite » ni « bilingue » : immersive en occitan, associative, sous contrat).
+- Ton d'un parent bénévole, pas d'IA : peu d'emojis (pas un par ligne), pas de listes à puces décoratives, pas de tirets cadratins, pas de formules creuses (« venez comme vous êtes », « ne manquez pas »…), pas de « ✨ ». Passer le texte par la skill `stop-slop`.
+
 ## Passage en version définitive
 Fait : dépôt dans l'organisation GitHub `calandreta-del-pastel` (un test vérifie que `site`/`base` d'`astro.config.mjs` et `repo`/`site_url` de `public/admin/config.yml` concordent).
 Reste à faire : connexion OAuth (sveltia-cms-auth sur Cloudflare Workers, retirer `auth_methods: [token]`), DNS OVH de `calandreta-del-pastel.fr` vers GitHub Pages.
