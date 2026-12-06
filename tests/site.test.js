@@ -260,6 +260,13 @@ describe('site construit', () => {
     for (const titre of ['Concert Nadau', 'Carnaval', 'Total Festum', 'Loto']) expect(html).toContain(titre);
   });
 
+  it("la page Événements propose l'audio juste après son premier paragraphe, dans les deux langues", () => {
+    for (const page of ['evenements/index.html', 'oc/evenements/index.html']) {
+      expect(readFileSync(join(DIST, page), 'utf8'), page).toMatch(new RegExp(`<h2[^>]*>[^<]*</h2>\\s*<p>[^<]*</p>\\s*(?:<p>)?<audio controls preload="none" src="${BASE}sons/evenements\\.wav"></audio>`));
+    }
+    expect(existsSync(join(DIST, 'sons', 'evenements.wav'))).toBe(true);
+  });
+
   it('la participation forfaitaire est annoncée comme annuelle, en français et en occitan', () => {
     expect(readFileSync(join(DIST, 'asso-et-prix/index.html'), 'utf8')).toContain('Montant annuel de participation forfaitaire');
     expect(readFileSync(join(DIST, 'oc/asso-et-prix/index.html'), 'utf8')).toContain('Participacion forfetària annadièra');
