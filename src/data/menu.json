@@ -2,27 +2,33 @@
   "entrees": [
     {
       "texte": "Accueil",
-      "page": "accueil"
+      "page": "accueil",
+      "texte_oc": "Acuèlh"
     },
     {
       "texte": "Pédagogie",
-      "page": "pedagogie"
+      "page": "pedagogie",
+      "texte_oc": "Pedagogia"
     },
     {
       "texte": "Asso et prix",
-      "page": "asso-et-prix"
+      "page": "asso-et-prix",
+      "texte_oc": "Associacion e prètz"
     },
     {
       "texte": "Charte",
-      "page": "charte"
+      "page": "charte",
+      "texte_oc": "Carta"
     },
     {
       "texte": "Événements",
-      "page": "evenements"
+      "page": "evenements",
+      "texte_oc": "Eveniments"
     },
     {
       "texte": "Contact",
-      "page": "contact"
+      "page": "contact",
+      "texte_oc": "Contacte"
     }
   ]
 }

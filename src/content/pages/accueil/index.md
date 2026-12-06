@@ -31,3 +31,11 @@ La pratique du bilinguisme précoce ouvre naturellement aux autres langues et cu
 Calandreta s’inscrit dans le système pédagogique pensé par Célestin Freinet et la Pédagogie Institutionnelle. Respect mutuel et désir d’apprendre sont la base de l’enseignement. Calandreta applique des méthodes de pédagogie active qui visent à donner la parole à l’enfant, à le rendre autonome, à être acteur de la vie du groupe. Pour cela, la classe s’organise autour d’institutions telles que le Conselh (Conseil), le Qué de nòu (Quoi de neuf), la correspondance, le travail coopératif, l’auto-évaluation.
 
 Le travail individuel et le travail coopératif sont tour à tour sollicités. Les progrès de l’enfant sont matérialisés et valorisés par le passage de ceintures de couleur. Affichées et socialisées dans le groupe-classe, les ceintures de couleur permettent le suivi individualisé dans chaque domaine d’apprentissage et confortent l’enfant dans sa capacité d’apprendre.
+
+## Documentaire audio : « Calandreta, l'école occitane »
+
+En mai 2024, Résonance Sonore est venue enregistrer à la Calandreta de Lavaur : une émission sur l'immersion en occitan et la pédagogie institutionnelle, réalisée par Marie Cheneval.
+
+<audio controls preload="none" src="https://resonance-sonore.fr/wp-content/uploads/2024/05/2024_Mai_2_Calandreta_Cheneval.mp3"></audio>
+
+[Écouter sur le site de Résonance Sonore](https://resonance-sonore.fr/emissions/societe/calandreta-lecole-occitane/)

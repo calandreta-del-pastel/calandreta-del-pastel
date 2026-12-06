@@ -4,15 +4,18 @@
   "emails": [
     {
       "role": "Direction pédagogique",
-      "adresse": "cap.lavaur@calandreta.org"
+      "adresse": "cap.lavaur@calandreta.org",
+      "role_oc": "Direccion pedagogica"
     },
     {
       "role": "Bureau associatif",
-      "adresse": "bureu.la-vaur@calandreta.org"
+      "adresse": "bureu.la-vaur@calandreta.org",
+      "role_oc": "Burèu associatiu"
     },
     {
       "role": "Pôle communication",
-      "adresse": "cominfocompastel@gmail.com"
+      "adresse": "cominfocompastel@gmail.com",
+      "role_oc": "Pòl comunicacion"
     }
   ],
   "horaires": [
@@ -20,6 +23,12 @@
     "Classe : 9 h – 12 h et 14 h – 16 h 45 (semaine de 4 jours)",
     "Accueil des parents le soir : 16 h 45 – 17 h",
     "Garderie : 8 h – 8 h 45 et 17 h – 18 h"
+  ],
+  "horaires_oc": [
+    "Acuèlh en classa : 8 h 45 – 9 h",
+    "Classa : 9 h – 12 h e 14 h – 16 h 45 (setmana de 4 jorns)",
+    "Acuèlh dels parents al ser : 16 h 45 – 17 h",
+    "Gardariá : 8 h – 8 h 45 e 17 h – 18 h"
   ],
   "instagram": "https://www.instagram.com/calandretadelpastel/",
   "facebook": "https://www.facebook.com/profile.php?id=61550872692265",

@@ -1,0 +1,35 @@
+---
+import TexteEnLangue from './TexteEnLangue.astro';
+import { getCollection, getEntry, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Bandeau from './Bandeau.astro';
+import CarteEvenement from './CarteEvenement.astro';
+import { separerEvenements } from '../lib/evenements.js';
+import { TEXTES } from '../lib/langue.js';
+import { enVersion } from '../lib/traduction';
+interface Props { langue?: 'fr' | 'oc' }
+const { langue = 'fr' } = Astro.props;
+const t = TEXTES[langue];
+
+const page = (await getEntry('pages', 'evenements'))!;
+const { donnees, traduit, texte } = await enVersion('pages', page, langue);
+const { Content } = await render(texte);
+// Calculé au moment de la publication : le site est reconstruit chaque nuit (voir .github/workflows).
+const { aVenir, passes } = separerEvenements(await getCollection('evenements'));
+---
+<Base titre={donnees.titre} description={donnees.description} langue={langue} traduit={traduit}>
+  <Bandeau titre={donnees.titre} image={donnees.image} alt={donnees.image_alt} />
+  <div class="prose texte"><TexteEnLangue langue={langue}><Content /></TexteEnLangue></div>
+
+  <h2>{t.aVenir}</h2>
+  {aVenir.length
+    ? <ul class="grille">{aVenir.map((e) => <CarteEvenement evenement={e} langue={langue} />)}</ul>
+    : <p class="vide">{t.aucunEvenement}</p>}
+
+  {passes.length > 0 && (
+    <>
+      <h2>{t.dejaPasses}</h2>
+      <ul class="grille passes">{passes.map((e) => <CarteEvenement evenement={e} langue={langue} />)}</ul>
+    </>
+  )}
+</Base>

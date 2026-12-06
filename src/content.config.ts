@@ -36,4 +36,26 @@ const evenements = defineCollection({
     }),
 });
 
-export const collections = { pages, evenements };
+// Traductions en occitan : index.oc.md à côté de index.md (seulement les champs traduits ;
+// images, dates et réglages restent ceux du français). Sans ce fichier, /oc/ montre le français.
+const pages_oc = defineCollection({
+  loader: glob({ pattern: '*/index.oc.md', base: './src/content/pages', generateId: ({ entry }) => entry.split('/')[0] }),
+  schema: z.object({
+    titre: z.string().optional(),
+    description: z.string().optional(),
+    image_alt: z.string().optional(),
+    points: z.array(z.object({ texte: z.string(), lien: z.string().optional() })).optional(),
+  }),
+});
+
+const evenements_oc = defineCollection({
+  loader: glob({ pattern: '*/index.oc.md', base: './src/content/evenements', generateId: ({ entry }) => entry.split('/')[0] }),
+  schema: z.object({
+    titre: z.string().optional(),
+    date_affichee: z.string().optional(),
+    horaire: z.string().optional(),
+    lieu: z.string().optional(),
+  }),
+});
+
+export const collections = { pages, evenements, pages_oc, evenements_oc };

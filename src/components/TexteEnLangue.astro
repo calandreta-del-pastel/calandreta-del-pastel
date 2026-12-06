@@ -1,0 +1,9 @@
+---
+// Texte d'une page (Markdown rendu) dont les liens internes mènent aux pages de la langue affichée :
+// une page occitane pas encore traduite montre le texte français, mais ses liens restent en occitan.
+import { liensEnLangue } from '../lib/langue.js';
+interface Props { langue: 'fr' | 'oc' }
+const html = await Astro.slots.render('default');
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+---
+<Fragment set:html={liensEnLangue(html, Astro.props.langue, base)} />

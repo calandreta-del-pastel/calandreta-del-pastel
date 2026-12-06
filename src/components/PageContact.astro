@@ -1,0 +1,38 @@
+---
+import TexteEnLangue from './TexteEnLangue.astro';
+import { getEntry, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Bandeau from './Bandeau.astro';
+import infos from '../data/infos.json';
+import { TEXTES } from '../lib/langue.js';
+import { enVersion } from '../lib/traduction';
+interface Props { langue?: 'fr' | 'oc' }
+const { langue = 'fr' } = Astro.props;
+const t = TEXTES[langue];
+
+const page = (await getEntry('pages', 'contact'))!;
+const { donnees, traduit, texte } = await enVersion('pages', page, langue);
+const { Content } = await render(texte);
+// Rôles et horaires en occitan s'ils sont remplis dans /admin (Infos pratiques), sinon en français.
+const horaires = langue === 'oc' && infos.horaires_oc?.length ? infos.horaires_oc : infos.horaires;
+---
+<Base titre={donnees.titre} description={donnees.description} langue={langue} traduit={traduit}>
+  <Bandeau titre={donnees.titre} image={donnees.image} alt={donnees.image_alt} />
+  <div class="prose texte"><TexteEnLangue langue={langue}><Content /></TexteEnLangue></div>
+  <div class="contact">
+    <section>
+      <h2>{t.adresse}</h2>
+      <p>{infos.adresse}</p>
+      <p><a href={`https://www.openstreetmap.org/search?query=${encodeURIComponent(infos.adresse)}`}>{t.voirCarte}</a></p>
+    </section>
+    <section>
+      <h2>{t.contact}</h2>
+      {infos.telephone && <p><a href={`tel:${infos.telephone.replaceAll(' ', '')}`}>{infos.telephone}</a></p>}
+      <ul>{infos.emails.map((e) => <li>{(langue === 'oc' && e.role_oc) || e.role} : <a href={`mailto:${e.adresse}`}>{e.adresse}</a></li>)}</ul>
+    </section>
+    <section>
+      <h2>{t.horaires}</h2>
+      <ul>{horaires.map((h) => <li>{h}</li>)}</ul>
+    </section>
+  </div>
+</Base>

@@ -11,12 +11,13 @@ https://calandreta-del-pastel.github.io/calandreta-del-pastel/
 - `src/data/menu.json` : entrées du menu du haut (modifiables dans /admin), chacune `{texte, page}` où `page` = dossier de la page (choisi dans une liste via la collection cachée `toutes_pages`) ; Archives et « Faire un don » sont ajoutés par `Base.astro`.
 - Pages créées depuis /admin (« Nouvelles pages ») : `ajoutee: true` dans leur frontmatter, publiées sous `/<nom>/`.
 - `src/content.config.ts` : schéma des contenus. **Tout champ ajouté ici doit l'être aussi dans `public/admin/config.yml`** (et inversement), sinon l'interface d'édition et le site divergent.
-- `src/lib/` : logique testée (tri des événements, préfixe des liens internes).
+- Site bilingue : français à la racine, occitan languedocien sous `/oc/` (routes `src/pages/oc/`, gabarits communs dans `src/components/Page*.astro` avec une prop `langue`). Traduction d'une page ou d'un événement = `index.oc.md` à côté de `index.md` (collections `pages_oc` / `evenements_oc`, seulement les champs traduits ; images, dates, liens restent ceux du français). Sans `index.oc.md`, `/oc/` montre le français avec l'avertissement `pas-traduit`. Textes fixes de l'interface : `TEXTES` dans `src/lib/langue.js` ; menu : `texte_oc` ; infos : `role_oc`, `horaires_oc`. Dans /admin, i18n Sveltia (`multiple_files`, onglet « oc »). Traduction = premier jet de Claude, à faire relire (enseignant ou Revirada) ; la Charte n'est pas traduite (il en existe une version officielle en occitan).
+- `src/lib/` : logique testée (tri des événements, préfixe des liens internes, langues : `enLangue`, `dateLongue`, `liensEnLangue`).
 - `scripts/recuperer-wix.py` : extraction unique du contenu Wix (migration), n'est plus nécessaire au site.
 
 ## Règles
 - Node 22.14 en local : rester sur Astro 5 (Astro 6 demande Node ≥ 22.23).
-- Liens internes écrits `/page/` dans le Markdown : le plugin `rehypeLiensSite` ajoute le sous-chemin `base`. Dans les composants, passer par `lienSite()`.
+- Liens internes écrits `/page/` dans le Markdown : le plugin `rehypeLiensSite` ajoute le sous-chemin `base`. Dans les composants, passer par `lienSite()` (et `enLangue()` pour rester dans la langue affichée) ; le texte Markdown passe par `TexteEnLangue.astro`, qui mène ses liens vers `/oc/` sur les pages occitanes.
 - Images : dans le dossier de la page/de l'événement, chemin relatif (`./photo.jpg`) ; Astro les redimensionne.
 - `npm test` = build + Vitest sur `dist/` (pages présentes, aucun lien ni image cassé, `/admin` publié). Le workflow le lance avant chaque publication.
 - Le site est reconstruit chaque nuit (cron) pour que les événements passés changent de rubrique.

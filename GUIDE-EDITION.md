@@ -45,6 +45,12 @@ Dans **Menu du haut**, on peut aussi renommer, retirer ou glisser les entrées p
 
 **Archives** → **Nouvelle page d'archive** : titre, texte, photo, et éventuellement la liste des partenaires avec leurs logos. Elle apparaît dans le menu « Archives ».
 
+## 5 bis. Version occitane
+
+Le site existe en français et en occitan (drapeaux en haut à droite). Dans chaque page ou événement, l'onglet **oc** en haut du formulaire donne la version occitane : titre, textes, description de la photo. Les photos, dates et liens se règlent seulement en français, ils servent aux deux langues.
+
+Si la version occitane est vide, le site montre le texte français avec la mention « pas encara traduch ». Pour le menu du haut et les infos pratiques, des champs « en occitan » sont à côté des champs français.
+
 ## 6. En cas de souci
 
 - Rien ne change après 5 minutes ? Une page est peut-être mal remplie (un champ obligatoire vide, une date invalide) : dans ce cas le site **n'est pas cassé**, il garde simplement l'ancienne version. Prévenir la commission communication.

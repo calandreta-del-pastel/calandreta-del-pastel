@@ -7,21 +7,33 @@ import symbole from '../assets/symbole.png';
 import infos from '../data/infos.json';
 import menuSite from '../data/menu.json';
 import { lienSite } from '../lib/url.js';
+import { enLangue, TEXTES } from '../lib/langue.js';
+import { enVersion } from '../lib/traduction';
 
-interface Props { titre: string; description?: string }
-const { titre, description = 'Calandreta del Pastèl, école immersive en occitan à Lavaur.' } = Astro.props;
+// langue : 'fr' (pages à la racine) ou 'oc' (pages sous /oc/) ; traduit : false si la page occitane montre le français.
+interface Props { titre: string; description?: string; langue?: 'fr' | 'oc'; traduit?: boolean; accueil?: boolean }
+const { titre, langue = 'fr', traduit = true, accueil = false } = Astro.props;
+const t = TEXTES[langue];
+const description = Astro.props.description ?? t.descriptionSite;
+const lien = (chemin: string) => lienSite(enLangue(chemin, langue));
 
-const archives = (await getCollection('pages', (p) => p.data.archive)).sort((a, b) => b.id.localeCompare(a.id));
+const archives = await Promise.all(
+  (await getCollection('pages', (p) => p.data.archive)).sort((a, b) => b.id.localeCompare(a.id))
+    .map(async (a) => ({ id: a.id, titre: (await enVersion('pages', a, langue)).donnees.titre })),
+);
 // Menu modifiable dans /admin (« Menu du haut ») : chaque entrée désigne une page par son dossier.
-const menu = menuSite.entrees.map(({ texte, page }) => ({
-  texte,
+const menu = (menuSite.entrees as { texte: string; texte_oc?: string; page: string }[]).map(({ texte, texte_oc, page }) => ({
+  texte: langue === 'oc' && texte_oc ? texte_oc : texte,
   lien: page === 'accueil' ? '/' : archives.some((a) => a.id === page) ? `/archives/${page}/` : `/${page}/`,
 }));
 const ici = Astro.url.pathname;
-const titreComplet = titre === 'Accueil' ? 'Calandreta del Pastèl – école occitane à Lavaur' : `${titre} | Calandreta del Pastèl`;
+// Même page dans chaque langue, pour les drapeaux.
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const chemin = ici.startsWith(base) ? ici.slice(base.length) || '/' : ici;
+const titreComplet = accueil ? t.titreAccueil : `${titre} | Calandreta del Pastèl`;
 ---
 <!doctype html>
-<html lang="fr">
+<html lang={langue}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -33,31 +45,44 @@ const titreComplet = titre === 'Accueil' ? 'Calandreta del Pastèl – école oc
     <meta property="og:image" content={new URL(logo.src, Astro.site)} />
   </head>
   <body>
-    <a class="lien-evitement" href="#contenu">Aller au contenu</a>
+    <a class="lien-evitement" href="#contenu">{t.allerAuContenu}</a>
     <header class="entete">
       <div class="conteneur">
-        <a class="logo" href={lienSite('/')}><Image src={logo} alt="Calandreta del Pastèl – école immersive en occitan" width={380} loading="eager" /></a>
-        <button class="bouton-menu" aria-expanded="false" aria-controls="menu">Menu</button>
-        <nav class="menu" id="menu" aria-label="Menu principal">
+        <a class="logo" href={lien('/')}><Image src={logo} alt="Calandreta del Pastèl – école immersive en occitan" width={380} loading="eager" /></a>
+        <button class="bouton-menu" aria-expanded="false" aria-controls="menu">{t.menu}</button>
+        <nav class="menu" id="menu" aria-label={t.menuPrincipal}>
           <ul>
             {menu.map((m) => (
-              <li><a href={lienSite(m.lien)} aria-current={ici === lienSite(m.lien) ? 'page' : undefined}>{m.texte}</a></li>
+              <li><a href={lien(m.lien)} aria-current={ici === lien(m.lien) ? 'page' : undefined}>{m.texte}</a></li>
             ))}
             {archives.length > 0 && (
               <li>
                 <details>
-                  <summary>Archives</summary>
-                  <ul>{archives.map((a) => <li><a href={lienSite(`/archives/${a.id}/`)}>{a.data.titre}</a></li>)}</ul>
+                  <summary>{t.archives}</summary>
+                  <ul>{archives.map((a) => <li><a href={lien(`/archives/${a.id}/`)}>{a.titre}</a></li>)}</ul>
                 </details>
               </li>
             )}
-            <li class="don"><a href={infos.don}>Faire un don</a></li>
+            <li class="don"><a href={infos.don}>{t.faireUnDon}</a></li>
+            <li class="langues" aria-label={t.langues}>
+              <a href={lienSite(enLangue(chemin, 'fr'))} hreflang="fr" lang="fr" title="Français" aria-current={langue === 'fr' ? 'true' : undefined}>
+                <svg viewBox="0 0 3 2" aria-hidden="true"><rect width="1" height="2" fill="#002654" /><rect x="1" width="1" height="2" fill="#fff" /><rect x="2" width="1" height="2" fill="#ce1126" /></svg>
+                <span class="visuellement-cache">Français</span>
+              </a>
+              <a href={lienSite(enLangue(chemin, 'oc'))} hreflang="oc" lang="oc" title="Occitan" aria-current={langue === 'oc' ? 'true' : undefined}>
+                <svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#d40000" /><g fill="#fc0" transform="translate(15 10) scale(1.1)"><g id="branca-oc"><path d="M-.6 0h1.2L3-6.4 1.6-5.6 0-6.6-1.6-5.6-3-6.4z" /><circle cx="-3" cy="-7" r=".8" /><circle cx="0" cy="-7.4" r=".8" /><circle cx="3" cy="-7" r=".8" /></g><use href="#branca-oc" transform="rotate(90)" /><use href="#branca-oc" transform="rotate(180)" /><use href="#branca-oc" transform="rotate(270)" /></g></svg>
+                <span class="visuellement-cache">Occitan</span>
+              </a>
+            </li>
           </ul>
         </nav>
       </div>
     </header>
     <main id="contenu">
-      <div class="conteneur"><slot /></div>
+      <div class="conteneur">
+        {!traduit && <p class="pas-traduit" lang="oc">{t.pasTraduit}</p>}
+        <slot />
+      </div>
     </main>
     <footer class="pied">
       <div class="conteneur">
@@ -68,15 +93,15 @@ const titreComplet = titre === 'Accueil' ? 'Calandreta del Pastèl – école oc
           <p><a href={`mailto:${infos.emails.at(-1)?.adresse}`}>{infos.emails.at(-1)?.adresse}</a></p>
         </div>
         <div>
-          <h2>Soutenir l'école</h2>
+          <h2>{t.soutenir}</h2>
           <ul>
             <li><a href={infos.helloasso_calandreta}>HelloAsso Calandreta</a></li>
             <li><a href={infos.helloasso_vaureoc}>HelloAsso VauréOC</a></li>
-            <li><a href={infos.don}>Faire un don</a></li>
+            <li><a href={infos.don}>{t.faireUnDon}</a></li>
           </ul>
         </div>
         <div>
-          <h2>Nous suivre</h2>
+          <h2>{t.nousSuivre}</h2>
           <div class="reseaux">
             <a href={infos.instagram} aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zM12 0C8.7 0 8.3 0 7.1.1 2.7.3.3 2.7.1 7.1 0 8.3 0 8.7 0 12s0 3.7.1 4.9c.2 4.4 2.6 6.8 7 7 1.2.1 1.6.1 4.9.1s3.7 0 4.9-.1c4.4-.2 6.8-2.6 7-7 .1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9c-.2-4.4-2.6-6.8-7-7C15.7 0 15.3 0 12 0zm0 5.8a6.2 6.2 0 100 12.4 6.2 6.2 0 000-12.4zM12 16a4 4 0 110-8 4 4 0 010 8zm6.4-11.8a1.4 1.4 0 100 2.9 1.4 1.4 0 000-2.9z"/></svg></a>
             <a href={infos.facebook} aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M24 12.1C24 5.4 18.6 0 12 0S0 5.4 0 12.1c0 6 4.4 11 10.1 11.9v-8.4H7.1v-3.5h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9v2.3h3.4l-.5 3.5h-2.9V24C19.6 23.1 24 18.1 24 12.1z"/></svg></a>

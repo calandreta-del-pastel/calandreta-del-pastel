@@ -56,6 +56,65 @@ describe('site construit', () => {
     expect(casses).toEqual([]);
   });
 
+  it.each(PAGES)('la page /%s existe aussi en occitan (/oc/), en lang="oc"', (page) => {
+    const fichier = join(DIST, 'oc', page, 'index.html');
+    expect(existsSync(fichier), fichier).toBe(true);
+    expect(readFileSync(fichier, 'utf8')).toMatch(/<html lang="oc"/);
+    expect(readFileSync(join(DIST, page, 'index.html'), 'utf8')).toMatch(/<html lang="fr"/);
+  });
+
+  it.each(PAGES)('la page /%s a ses deux drapeaux, vers la même page en français et en occitan', (page) => {
+    for (const html of [readFileSync(join(DIST, page, 'index.html'), 'utf8'), readFileSync(join(DIST, 'oc', page, 'index.html'), 'utf8')]) {
+      expect(html).toContain(`href="${BASE}${page}" hreflang="fr"`);
+      expect(html).toContain(`href="${BASE}oc/${page}" hreflang="oc"`);
+    }
+  });
+
+  it("en occitan, les liens vers les pages du site restent en occitan (sauf le drapeau français)", () => {
+    const fautifs = [];
+    for (const fichier of fichiersHtml(join(DIST, 'oc'))) {
+      const html = readFileSync(fichier, 'utf8');
+      for (const [balise, url] of html.matchAll(/<a [^>]*href="([^"]+)"[^>]*>/g)) {
+        if (!url.startsWith(BASE) || /\.\w+$/.test(url) || balise.includes('hreflang="fr"')) continue;
+        if (!url.startsWith(`${BASE}oc/`)) fautifs.push(`${fichier} -> ${url}`);
+      }
+    }
+    expect(fautifs).toEqual([]);
+  });
+
+  it("une page sans traduction s'affiche en français en occitan, avec un avertissement ; une page traduite, sans", () => {
+    const dossiers = readdirSync(new URL('../src/content/pages/', import.meta.url));
+    const traduites = dossiers.filter((d) => existsSync(new URL(`../src/content/pages/${d}/index.oc.md`, import.meta.url)));
+    expect(traduites.length, 'au moins une page traduite').toBeGreaterThan(0);
+    for (const page of PAGES) {
+      const dossier = page === '' ? 'accueil' : page.replace(/^archives\//, '').replace(/\/$/, '');
+      const html = readFileSync(join(DIST, 'oc', page, 'index.html'), 'utf8');
+      if (traduites.includes(dossier)) expect(html, page).not.toContain('class="pas-traduit"');
+      else expect(html, page).toMatch(/class="pas-traduit"[^>]*>[^<]*pas encara traduch/);
+    }
+  });
+
+  it("/admin édite chaque texte en français et en occitan (fichiers index.md et index.oc.md)", () => {
+    const admin = readFileSync(join(DIST, 'admin/config.yml'), 'utf8');
+    expect(admin).toMatch(/^i18n:\n  structure: multiple_files\n  locales: \[fr, oc\]\n  default_locale: fr\n(  .*\n)*  omit_default_locale_from_file_path: true/m);
+    expect(admin).toContain('file: src/content/pages/pedagogie/index.{{locale}}.md');
+  });
+
+  it('une affiche paysage (Grand Bal Trad) prend une carte plus large ; une affiche verticale, non', () => {
+    const html = readFileSync(join(DIST, 'index.html'), 'utf8');
+    const cartes = html.match(/<li class="carte[^"]*">[\s\S]*?<\/li>/g);
+    expect(cartes.find((c) => c.includes('Grand Bal Trad'))).toMatch(/^<li class="carte paysage">/);
+    expect(cartes.find((c) => c.includes('Fresquel'))).toMatch(/^<li class="carte">/);
+  });
+
+  it("l'accueil propose le documentaire audio de Résonance Sonore (2024), en français et en occitan", () => {
+    for (const page of ['index.html', 'oc/index.html']) {
+      const html = readFileSync(join(DIST, page), 'utf8');
+      expect(html, page).toContain('href="https://resonance-sonore.fr/emissions/societe/calandreta-lecole-occitane/"');
+      expect(html, page).toMatch(/<audio [^>]*src="https:\/\/resonance-sonore\.fr\/[^"]+\.mp3"/);
+    }
+  });
+
   it("l'interface d'édition /admin est publiée", () => {
     expect(existsSync(join(DIST, 'admin/index.html'))).toBe(true);
     expect(existsSync(join(DIST, 'admin/config.yml'))).toBe(true);

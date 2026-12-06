@@ -1,0 +1,47 @@
+---
+import TexteEnLangue from './TexteEnLangue.astro';
+import { getEntry, render } from 'astro:content';
+import CarteEvenement from './CarteEvenement.astro';
+import Base from '../layouts/Base.astro';
+import Bandeau from './Bandeau.astro';
+import infos from '../data/infos.json';
+import { lienSite } from '../lib/url.js';
+import { enLangue, TEXTES } from '../lib/langue.js';
+import { enVersion } from '../lib/traduction';
+interface Props { langue?: 'fr' | 'oc' }
+const { langue = 'fr' } = Astro.props;
+const t = TEXTES[langue];
+
+const page = (await getEntry('pages', 'accueil'))!;
+const { donnees, traduit, texte } = await enVersion('pages', page, langue);
+const { Content } = await render(texte);
+const { description, image, image_alt, points = [], a_la_une = [] } = donnees;
+// Un événement choisi puis supprimé bloque la construction (et donc la publication) plutôt que de disparaître sans bruit.
+const aLaUne = await Promise.all(a_la_une.map(async (id) => {
+  const ev = await getEntry('evenements', id);
+  if (!ev) throw new Error(`Accueil, encart Actualités : événement « ${id} » introuvable`);
+  return ev;
+}));
+---
+<Base titre={t.accueil} description={description} langue={langue} traduit={traduit} accueil>
+  <Bandeau titre={t.notreEcole} image={image} alt={image_alt}>
+    <ul class="points">
+      {points.map((p) => <li>{p.lien ? <a href={lienSite(enLangue(p.lien, langue))}>{p.texte}</a> : p.texte}</li>)}
+    </ul>
+  </Bandeau>
+
+  {aLaUne.length > 0 && (
+    <section class="actualite">
+      <h2>{t.actualites}</h2>
+      <ul class="grille">{aLaUne.map((e) => <CarteEvenement evenement={e} langue={langue} />)}</ul>
+    </section>
+  )}
+
+  <div class="prose texte"><TexteEnLangue langue={langue}><Content /></TexteEnLangue></div>
+
+  <section class="encart-contact">
+    <h2>{t.nousContacter}</h2>
+    <p>{t.contactPhrase} <a href={`mailto:${infos.emails.at(-1)?.adresse}`}>{infos.emails.at(-1)?.adresse}</a>{infos.telephone ? ` ${t.contactTelephone} ${infos.telephone}` : ''}.</p>
+    <a class="bouton" href={lienSite(enLangue('/contact/', langue))}>{t.toutesCoordonnees}</a>
+  </section>
+</Base>

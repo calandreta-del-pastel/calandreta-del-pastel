@@ -1,18 +1,23 @@
 ---
+import TexteEnLangue from './TexteEnLangue.astro';
 import { Image } from 'astro:assets';
 import { render, type CollectionEntry } from 'astro:content';
 import { lienSite } from '../lib/url.js';
-interface Props { evenement: CollectionEntry<'evenements'> }
-const { titre, date, date_affichee, horaire, lieu, affiche, lien } = Astro.props.evenement.data;
-const { Content } = await render(Astro.props.evenement);
-const jour = date_affichee ?? date.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+import { dateLongue, enLangue, TEXTES } from '../lib/langue.js';
+import { enVersion } from '../lib/traduction';
+interface Props { evenement: CollectionEntry<'evenements'>; langue?: 'fr' | 'oc' }
+const { evenement, langue = 'fr' } = Astro.props;
+const { donnees, texte } = await enVersion('evenements', evenement, langue);
+const { titre, date, date_affichee, horaire, lieu, affiche, lien } = donnees;
+const { Content } = await render(texte);
+const jour = date_affichee ?? dateLongue(date, langue);
 ---
-<li class="carte">
-  {affiche && <Image src={affiche} alt={`Affiche : ${titre}`} width={480} />}
+<li class:list={['carte', { paysage: affiche && affiche.width > affiche.height }]}>
+  {affiche && <Image src={affiche} alt={`${TEXTES[langue].affiche} : ${titre}`} width={480} />}
   <div>
-    <h3>{lien ? <a href={lienSite(lien)}>{titre}</a> : titre}</h3>
+    <h3>{lien ? <a href={lienSite(enLangue(lien, langue))}>{titre}</a> : titre}</h3>
     <p class="date">{jour}{horaire && ` · ${horaire}`}</p>
     <p class="lieu">{lieu}</p>
-    <Content />
+    <TexteEnLangue langue={langue}><Content /></TexteEnLangue>
   </div>
 </li>

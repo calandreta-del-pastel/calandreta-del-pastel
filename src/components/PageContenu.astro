@@ -1,22 +1,26 @@
 ---
 // Affiche une page de la collection « pages » : titre, image, texte, partenaires.
+import TexteEnLangue from './TexteEnLangue.astro';
 import { Image } from 'astro:assets';
 import { render, type CollectionEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Bandeau from './Bandeau.astro';
-interface Props { page: CollectionEntry<'pages'> }
-const { page } = Astro.props;
-const { Content } = await render(page);
-const { titre, description, image, image_alt, partenaires } = page.data;
+import { TEXTES } from '../lib/langue.js';
+import { enVersion } from '../lib/traduction';
+interface Props { page: CollectionEntry<'pages'>; langue?: 'fr' | 'oc' }
+const { page, langue = 'fr' } = Astro.props;
+const { donnees, traduit, texte } = await enVersion('pages', page, langue);
+const { Content } = await render(texte);
+const { titre, description, image, image_alt, partenaires } = donnees;
 ---
-<Base titre={titre} description={description}>
+<Base titre={titre} description={description} langue={langue} traduit={traduit}>
   <Bandeau titre={titre} image={image} alt={image_alt} />
-  <div class="prose texte"><Content /></div>
+  <div class="prose texte"><TexteEnLangue langue={langue}><Content /></TexteEnLangue></div>
   {partenaires && (
     <ul class="partenaires">
       {partenaires.map((p) => (
         <li>
-          {p.logo && <Image src={p.logo} alt={`Logo ${p.nom}`} width={240} />}
+          {p.logo && <Image src={p.logo} alt={`${TEXTES[langue].logo} ${p.nom}`} width={240} />}
           <strong>{p.lien ? <a href={p.lien}>{p.nom}</a> : p.nom}</strong>
           {p.info && <span>{p.info}</span>}
         </li>

@@ -1,0 +1,13 @@
+---
+import { getCollection } from 'astro:content';
+import PageContenu from '../../components/PageContenu.astro';
+
+export async function getStaticPaths() {
+  // Pages simples ; accueil, événements et contact ont leur propre gabarit.
+  const speciales = ['accueil', 'evenements', 'contact'];
+  const pages = await getCollection('pages', (p) => !p.data.archive && !speciales.includes(p.id));
+  return pages.map((page) => ({ params: { page: page.id }, props: { page } }));
+}
+const { page } = Astro.props;
+---
+<PageContenu page={page} langue="oc" />

@@ -38,6 +38,16 @@ slug:
 output:
   omit_empty_optional_fields: true
 
+# Site bilingue : chaque texte existe en français (index.md) et en occitan (index.oc.md, onglet « oc »).
+# Les champs sans traduction (images, dates, liens) ne se remplissent qu'en français.
+# Tant que la version occitane d'une page est vide, le site montre le français sous /oc/ avec un avertissement.
+i18n:
+  structure: multiple_files
+  locales: [fr, oc]
+  default_locale: fr
+  initial_locales: default
+  omit_default_locale_from_file_path: true
+
 collections:
   - name: evenements
     label: Événements
@@ -52,54 +62,57 @@ collections:
     create: true
     sortable_fields: [date, titre]
     summary: '{{date}} – {{titre}}'
+    i18n: true
     fields:
-      - { name: titre, label: Titre, hint: 'Ex. : Balèti de printemps' }
+      - { name: titre, label: Titre, i18n: true, hint: 'Ex. : Balèti de printemps' }
       - { name: date, label: Date, widget: datetime, type: date }
-      - { name: date_affichee, label: Date affichée, required: false, hint: "Si la date exacte n'est pas connue : texte affiché à la place, ex. « Fin mars 2027 ». La date ci-dessus sert alors seulement au classement." }
-      - { name: horaire, label: Horaire, required: false, hint: 'Ex. : 20 h 30, ou « Dès 14 h »' }
-      - { name: lieu, label: Lieu, hint: "Ex. : Halle d'Occitanie, Lavaur" }
+      - { name: date_affichee, label: Date affichée, required: false, i18n: true, hint: "Si la date exacte n'est pas connue : texte affiché à la place, ex. « Fin mars 2027 ». La date ci-dessus sert alors seulement au classement." }
+      - { name: horaire, label: Horaire, required: false, i18n: true, hint: 'Ex. : 20 h 30, ou « Dès 14 h »' }
+      - { name: lieu, label: Lieu, i18n: true, hint: "Ex. : Halle d'Occitanie, Lavaur" }
       - { name: affiche, label: Affiche, widget: image, required: false, hint: 'Image verticale de préférence (JPG ou PNG).' }
       - { name: lien, label: Lien, required: false, hint: 'Lien de réservation HelloAsso (https://…) ou page du site (ex. /archives/loto-2026/).' }
-      - { name: body, label: Description, widget: markdown, required: false, hint: 'Facultatif : quelques lignes sous la carte.' }
+      - { name: body, label: Description, widget: markdown, required: false, i18n: true, hint: 'Facultatif : quelques lignes sous la carte.' }
 
   - name: pages
     label: Pages
     description: Les pages fixes du site.
+    i18n: true
     files:
       - name: accueil
         label: Accueil
-        file: src/content/pages/accueil/index.md
+        file: src/content/pages/accueil/index.{{locale}}.md
         media_folder: ''
         public_folder: ''
         fields:
           - { name: titre, label: Titre, widget: hidden, default: Accueil }
-          - { name: description, label: Description pour Google, required: false }
+          - { name: description, label: Description pour Google, required: false, i18n: true }
           - { name: image, label: Photo principale, widget: image, required: false }
-          - { name: image_alt, label: Description de la photo, required: false, hint: 'Pour les personnes malvoyantes.' }
+          - { name: image_alt, label: Description de la photo, required: false, i18n: true, hint: 'Pour les personnes malvoyantes.' }
           - name: points
             label: Points clés
             widget: list
+            i18n: true
             summary: '{{fields.texte}}'
             fields:
               - { name: texte, label: Texte }
               - { name: lien, label: Lien, required: false, hint: 'Ex. : /pedagogie/' }
           - { name: a_la_une, label: Actualités (encart rose), widget: relation, collection: evenements, multiple: true, required: false, value_field: '{{slug}}', display_fields: ['{{date}} – {{titre}}'], search_fields: [titre], hint: "Choisissez les événements à mettre en avant sur l'accueil, dans l'ordre d'affichage. Vide : l'encart n'apparaît pas." }
-          - { name: body, label: Texte, widget: markdown }
+          - { name: body, label: Texte, widget: markdown, i18n: true }
       - name: pedagogie
         label: Pédagogie
-        file: src/content/pages/pedagogie/index.md
+        file: src/content/pages/pedagogie/index.{{locale}}.md
         media_folder: ''
         public_folder: ''
         fields: &champs_page
-          - { name: titre, label: Titre }
-          - { name: description, label: Description pour Google, required: false }
+          - { name: titre, label: Titre, i18n: true }
+          - { name: description, label: Description pour Google, required: false, i18n: true }
           - { name: image, label: Photo principale, widget: image, required: false }
-          - { name: image_alt, label: Description de la photo, required: false, hint: 'Pour les personnes malvoyantes.' }
-          - { name: body, label: Texte, widget: markdown }
-      - { name: asso-et-prix, label: Asso et prix, file: src/content/pages/asso-et-prix/index.md, media_folder: '', public_folder: '', fields: *champs_page }
-      - { name: charte, label: Charte, file: src/content/pages/charte/index.md, media_folder: '', public_folder: '', fields: *champs_page }
-      - { name: evenements, label: Événements (texte d'introduction), file: src/content/pages/evenements/index.md, media_folder: '', public_folder: '', fields: *champs_page }
-      - { name: contact, label: Contact (texte d'introduction), file: src/content/pages/contact/index.md, media_folder: '', public_folder: '', fields: *champs_page }
+          - { name: image_alt, label: Description de la photo, required: false, i18n: true, hint: 'Pour les personnes malvoyantes.' }
+          - { name: body, label: Texte, widget: markdown, i18n: true }
+      - { name: asso-et-prix, label: Asso et prix, file: src/content/pages/asso-et-prix/index.{{locale}}.md, media_folder: '', public_folder: '', fields: *champs_page }
+      - { name: charte, label: Charte, file: src/content/pages/charte/index.{{locale}}.md, media_folder: '', public_folder: '', fields: *champs_page }
+      - { name: evenements, label: Événements (texte d'introduction), file: src/content/pages/evenements/index.{{locale}}.md, media_folder: '', public_folder: '', fields: *champs_page }
+      - { name: contact, label: Contact (texte d'introduction), file: src/content/pages/contact/index.{{locale}}.md, media_folder: '', public_folder: '', fields: *champs_page }
 
   - name: nouvelles_pages
     label: Nouvelles pages
@@ -113,13 +126,14 @@ collections:
     media_folder: ''
     public_folder: ''
     create: true
+    i18n: true
     fields:
-      - { name: titre, label: Titre }
+      - { name: titre, label: Titre, i18n: true }
       - { name: ajoutee, label: Page ajoutée, widget: hidden, default: true }
-      - { name: description, label: Description pour Google, required: false }
+      - { name: description, label: Description pour Google, required: false, i18n: true }
       - { name: image, label: Photo principale, widget: image, required: false }
-      - { name: image_alt, label: Description de la photo, required: false, hint: 'Pour les personnes malvoyantes.' }
-      - { name: body, label: Texte, widget: markdown }
+      - { name: image_alt, label: Description de la photo, required: false, i18n: true, hint: 'Pour les personnes malvoyantes.' }
+      - { name: body, label: Texte, widget: markdown, i18n: true }
 
   - name: menu
     label: Menu du haut
@@ -135,6 +149,7 @@ collections:
             hint: "Glissez les entrées pour changer l'ordre. Le menu « Archives » et le bouton « Faire un don » s'ajoutent tout seuls à la fin."
             fields:
               - { name: texte, label: Texte affiché }
+              - { name: texte_oc, label: Texte affiché en occitan, required: false, hint: 'Vide : le texte français est repris.' }
               - { name: page, label: Page, widget: relation, collection: toutes_pages, value_field: '{{slug}}', display_fields: [titre], search_fields: [titre], hint: 'Choisissez la page dans la liste.' }
 
   # Liste de toutes les pages, cachée : sert seulement au choix de la page dans « Menu du haut ».
@@ -145,8 +160,9 @@ collections:
     identifier_field: titre
     hide: true
     create: false
+    i18n: true
     fields:
-      - { name: titre, label: Titre }
+      - { name: titre, label: Titre, i18n: true }
 
   - name: archives
     label: Archives
@@ -159,13 +175,14 @@ collections:
     media_folder: ''
     public_folder: ''
     create: true
+    i18n: true
     fields:
-      - { name: titre, label: Titre }
+      - { name: titre, label: Titre, i18n: true }
       - { name: archive, label: Page d'archive, widget: hidden, default: true }
-      - { name: description, label: Description pour Google, required: false }
+      - { name: description, label: Description pour Google, required: false, i18n: true }
       - { name: image, label: Photo principale, widget: image, required: false }
-      - { name: image_alt, label: Description de la photo, required: false }
-      - { name: body, label: Texte, widget: markdown }
+      - { name: image_alt, label: Description de la photo, required: false, i18n: true }
+      - { name: body, label: Texte, widget: markdown, i18n: true }
       - name: partenaires
         label: Partenaires / donateurs
         widget: list
@@ -193,8 +210,10 @@ collections:
             hint: 'La dernière de la liste est affichée en pied de page et sur l''accueil.'
             fields:
               - { name: role, label: Rôle }
+              - { name: role_oc, label: Rôle en occitan, required: false }
               - { name: adresse, label: E-mail }
           - { name: horaires, label: Horaires, widget: list, field: { name: ligne, label: Ligne } }
+          - { name: horaires_oc, label: Horaires en occitan, widget: list, required: false, hint: 'Mêmes lignes, traduites. Vide : les horaires en français sont repris.', field: { name: ligne, label: Ligne } }
           - { name: instagram, label: Lien Instagram }
           - { name: facebook, label: Lien Facebook }
           - { name: helloasso_calandreta, label: Lien HelloAsso Calandreta }
