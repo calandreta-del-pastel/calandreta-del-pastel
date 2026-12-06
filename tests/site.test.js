@@ -127,9 +127,12 @@ describe('site construit', () => {
     expect(html).not.toContain('1.1.');
   });
 
-  it.each(PAGES)('la page /%s fait entendre « Calandreta del Pastèl » (son repris de Wix), en français et en occitan', (page) => {
+  it.each(PAGES)('la page /%s fait entendre « Calandreta del Pastèl » à côté du logo (son repris de Wix), en français et en occitan', (page) => {
     for (const fichier of [join(DIST, page, 'index.html'), join(DIST, 'oc', page, 'index.html')]) {
-      expect(readFileSync(fichier, 'utf8'), fichier).toMatch(new RegExp(`<button [^>]*class="son"[^>]*data-son="${BASE}sons/calandreta-del-pastel\.mp3"`));
+      const html = readFileSync(fichier, 'utf8');
+      // à côté du logo, dans l'en-tête (et plus dans le pied de page)
+      expect(html, fichier).toMatch(new RegExp(String.raw`<a class="logo"[\s\S]*?</a>\s*<button [^>]*class="son"[^>]*data-son="${BASE}sons/calandreta-del-pastel\.mp3"`));
+      expect(html.split('<footer')[1], fichier).not.toContain('calandreta-del-pastel.mp3');
     }
   });
 
