@@ -265,8 +265,10 @@ describe('site construit', () => {
     expect(readFileSync(join(DIST, 'oc/asso-et-prix/index.html'), 'utf8')).toContain('Participacion forfetària annadièra');
   });
 
-  it("l'après-midi de classe va de 13 h 30 à 16 h 30, en français et en occitan", () => {
-    expect(readFileSync(join(DIST, 'contact/index.html'), 'utf8')).toContain('9 h – 12 h et 13 h 30 – 16 h 30');
-    expect(readFileSync(join(DIST, 'oc/contact/index.html'), 'utf8')).toContain('9 h – 12 h e 13 h 30 – 16 h 30');
+  it("horaires : classe l'après-midi 13h30 – 16h30, parents 16h30 – 17h, heures écrites sans espace", () => {
+    const fr = readFileSync(join(DIST, 'contact/index.html'), 'utf8');
+    const oc = readFileSync(join(DIST, 'oc/contact/index.html'), 'utf8');
+    for (const ligne of ['Accueil en classe : 8h45 – 9h', 'Classe : 9h – 12h et 13h30 – 16h30', 'Accueil des parents le soir : 16h30 – 17h', 'Garderie : 8h – 8h45 et 17h – 18h']) expect(fr).toContain(ligne);
+    for (const ligne of ['Acuèlh en classa : 8h45 – 9h', 'Classa : 9h – 12h e 13h30 – 16h30', 'Acuèlh dels parents al ser : 16h30 – 17h', 'Gardariá : 8h – 8h45 e 17h – 18h']) expect(oc).toContain(ligne);
   });
 });
