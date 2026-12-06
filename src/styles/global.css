@@ -88,7 +88,7 @@ main { padding: 2.5rem 0 4rem; }
 /* Événements */
 .grille { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); padding: 0; list-style: none; }
 .carte { background: #fff; border-radius: 1rem; overflow: hidden; box-shadow: 0 2px 12px #0001; display: flex; flex-direction: column; }
-.carte img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; display: block; }
+.carte img { width: 100%; aspect-ratio: 3 / 4; object-fit: contain; background: #f4f1ec; display: block; } /* affiche entière, même en paysage */
 .carte div { padding: 1rem 1.25rem 1.25rem; }
 .carte h3 { margin: 0 0 .25rem; }
 .carte .date { color: var(--corail); font-weight: 700; margin: 0; text-transform: capitalize; }

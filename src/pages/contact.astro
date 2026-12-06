@@ -18,7 +18,7 @@ const { Content } = await render(page);
     </section>
     <section>
       <h2>Contact</h2>
-      <p><a href={`tel:${infos.telephone.replaceAll(' ', '')}`}>{infos.telephone}</a></p>
+      {infos.telephone && <p><a href={`tel:${infos.telephone.replaceAll(' ', '')}`}>{infos.telephone}</a></p>}
       <ul>{infos.emails.map((e) => <li>{e.role} : <a href={`mailto:${e.adresse}`}>{e.adresse}</a></li>)}</ul>
     </section>
     <section>

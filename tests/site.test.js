@@ -141,6 +141,19 @@ describe('site construit', () => {
     expect(positions).toEqual([...positions].sort((a, b) => a - b));
   });
 
+  it("le téléphone d'Infos pratiques est facultatif : vide, il n'apparaît nulle part", () => {
+    const infos = JSON.parse(readFileSync(new URL('../src/data/infos.json', import.meta.url), 'utf8'));
+    expect(infos.telephone ?? '').toBe('');
+    for (const fichier of fichiersHtml(DIST)) {
+      const html = readFileSync(fichier, 'utf8');
+      expect(html, fichier).not.toContain('href="tel:');
+      expect(html, fichier).not.toContain('05 63 34 73 97');
+      expect(html, fichier).not.toMatch(/appelez le/);
+    }
+    const admin = readFileSync(join(DIST, 'admin/config.yml'), 'utf8');
+    expect(admin).toMatch(/name: telephone, label: Téléphone, required: false/);
+  });
+
   it('la page Événements liste les événements de la saison', () => {
     const html = readFileSync(join(DIST, 'evenements/index.html'), 'utf8');
     for (const titre of ['Concert Nadau', 'Carnaval', 'Total Festum', 'Loto']) expect(html).toContain(titre);

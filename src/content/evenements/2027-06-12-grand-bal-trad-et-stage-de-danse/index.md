@@ -3,6 +3,7 @@ titre: "Grand Bal Trad et stage de danse"
 date: 2027-06-12
 horaire: "20 h 30"
 lieu: "Halle d'Occitanie, Lavaur"
+affiche: ./affiche.png
 lien: https://www.helloasso.com/associations/vaure-oc/evenements/grand-bal-trad-et-stage-de-danse
 ---
 

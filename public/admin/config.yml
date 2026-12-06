@@ -184,7 +184,7 @@ collections:
         file: src/data/infos.json
         fields:
           - { name: adresse, label: Adresse }
-          - { name: telephone, label: Téléphone }
+          - { name: telephone, label: Téléphone, required: false, hint: 'Laisser vide pour ne pas afficher de numéro.' }
           - name: emails
             label: Adresses e-mail
             widget: list

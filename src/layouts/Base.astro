@@ -64,7 +64,7 @@ const titreComplet = titre === 'Accueil' ? 'Calandreta del Pastèl – école oc
         <div>
           <h2>Calandreta del Pastèl</h2>
           <p>{infos.adresse}</p>
-          <p><a href={`tel:${infos.telephone.replaceAll(' ', '')}`}>{infos.telephone}</a></p>
+          {infos.telephone && <p><a href={`tel:${infos.telephone.replaceAll(' ', '')}`}>{infos.telephone}</a></p>}
           <p><a href={`mailto:${infos.emails.at(-1)?.adresse}`}>{infos.emails.at(-1)?.adresse}</a></p>
         </div>
         <div>

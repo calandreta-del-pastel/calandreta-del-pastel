@@ -34,7 +34,7 @@ const aLaUne = await Promise.all(a_la_une.map(async (id) => {
 
   <section class="encart-contact">
     <h2>Nous contacter</h2>
-    <p>Une question, une visite, une inscription ? Écrivez-nous à <a href={`mailto:${infos.emails.at(-1)?.adresse}`}>{infos.emails.at(-1)?.adresse}</a> ou appelez le {infos.telephone}.</p>
+    <p>Une question, une visite, une inscription ? Écrivez-nous à <a href={`mailto:${infos.emails.at(-1)?.adresse}`}>{infos.emails.at(-1)?.adresse}</a>{infos.telephone ? ` ou appelez le ${infos.telephone}` : ''}.</p>
     <a class="bouton" href={lienSite('/contact/')}>Toutes nos coordonnées</a>
   </section>
 </Base>
