@@ -4,4 +4,6 @@ date: 2027-05-16
 lieu: "Lavaur"
 ---
 
-La Calandreta tient la buvette du triathlon de l'UTL. Venez encourager les sportifs et soutenir l'école !
+La Calandreta tient la buvette de l'Urban Triathlon de Lavaur (UTL), organisé par le Tarn-Agout Triathlon. Venez encourager les sportifs et soutenir l'école !
+
+Buvette et restauration : à confirmer.

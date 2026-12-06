@@ -105,6 +105,7 @@ main { padding: 2.5rem 0 4rem; }
 
 /* Contact */
 .contact { display: grid; gap: 2rem; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
+@media (min-width: 64rem) { .contact { grid-template-columns: 1fr 1fr 1.8fr; } } /* Horaires plus large : une ligne par horaire */
 .contact section { background: #fff; border-radius: 1rem; padding: 1.5rem; box-shadow: 0 2px 12px #0001; }
 .contact h2 { margin-top: 0; font-size: 1.4rem; }
 .contact ul { padding-left: 1.1rem; }

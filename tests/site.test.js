@@ -154,6 +154,15 @@ describe('site construit', () => {
     expect(admin).toMatch(/name: telephone, label: Téléphone, required: false/);
   });
 
+  it("un événement peut afficher une date approximative (« Fin mars 2027 ») à la place du jour exact", () => {
+    const admin = readFileSync(join(DIST, 'admin/config.yml'), 'utf8');
+    expect(admin).toMatch(/name: date_affichee, label: [^}]*required: false/);
+    const html = readFileSync(join(DIST, 'evenements/index.html'), 'utf8');
+    const carte = html.split('<li class="carte">').find((c) => c.includes('>Carnaval<') && c.includes('Fin mars 2027'));
+    expect(carte, 'carte du carnaval avec « Fin mars 2027 »').toBeDefined();
+    expect(carte).not.toMatch(/27 mars 2027/i);
+  });
+
   it('la page Événements liste les événements de la saison', () => {
     const html = readFileSync(join(DIST, 'evenements/index.html'), 'utf8');
     for (const titre of ['Concert Nadau', 'Carnaval', 'Total Festum', 'Loto']) expect(html).toContain(titre);

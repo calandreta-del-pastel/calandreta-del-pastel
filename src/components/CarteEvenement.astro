@@ -3,9 +3,9 @@ import { Image } from 'astro:assets';
 import { render, type CollectionEntry } from 'astro:content';
 import { lienSite } from '../lib/url.js';
 interface Props { evenement: CollectionEntry<'evenements'> }
-const { titre, date, horaire, lieu, affiche, lien } = Astro.props.evenement.data;
+const { titre, date, date_affichee, horaire, lieu, affiche, lien } = Astro.props.evenement.data;
 const { Content } = await render(Astro.props.evenement);
-const jour = date.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const jour = date_affichee ?? date.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 ---
 <li class="carte">
   {affiche && <Image src={affiche} alt={`Affiche : ${titre}`} width={480} />}

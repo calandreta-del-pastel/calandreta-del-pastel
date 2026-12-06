@@ -28,6 +28,7 @@ const evenements = defineCollection({
     z.object({
       titre: z.string(),
       date: z.coerce.date(),
+      date_affichee: z.string().optional(), // ex. « Fin mars 2027 » : remplace le jour exact à l'affichage
       horaire: z.string().optional(),
       lieu: z.string(),
       affiche: image().optional(),
