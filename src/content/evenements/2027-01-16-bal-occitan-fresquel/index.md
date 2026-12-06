@@ -8,7 +8,7 @@ affiche: ./affiche.png
 
 La Calandreta del Pastèl vous donne rendez-vous à la Halle d'Occitanie pour un bal avec le groupe audois Fresquel !
 
-Un atelier pour découvrir les danses occitanes sera proposé de 17 h 30 à 19 h, animé par Jeannette Gontié (participation libre). Le bal débutera à 21 h.
+**Un atelier pour découvrir les danses occitanes sera proposé de 17 h 30 à 19 h,** animé par Jeannette Gontié (participation libre). Le bal débutera à 21 h.
 
 Débutants ou habitués des bals trad, tout le monde est le bienvenu ! Petite restauration sur place.
 
