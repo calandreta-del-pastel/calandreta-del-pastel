@@ -24,7 +24,7 @@ const aLaUne = await Promise.all(a_la_une.map(async (id) => {
 }));
 ---
 <Base titre={t.accueil} description={description} langue={langue} traduit={traduit} accueil>
-  <Bandeau titre={t.notreEcole} image={image} alt={image_alt}>
+  <Bandeau titre={t.notreEcole} image={image} alt={image_alt} son={{ fichier: 'nostra-escola.mp3', texte: 'Nòstra escòla' }} langue={langue}>
     <ul class="points">
       {points.map((p) => <li>{p.lien ? <a href={lienSite(enLangue(p.lien, langue))}>{p.texte}</a> : p.texte}</li>)}
     </ul>

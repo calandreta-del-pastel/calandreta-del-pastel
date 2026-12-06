@@ -127,6 +127,19 @@ describe('site construit', () => {
     expect(html).not.toContain('1.1.');
   });
 
+  it.each(PAGES)('la page /%s fait entendre « Calandreta del Pastèl » (son repris de Wix), en français et en occitan', (page) => {
+    for (const fichier of [join(DIST, page, 'index.html'), join(DIST, 'oc', page, 'index.html')]) {
+      expect(readFileSync(fichier, 'utf8'), fichier).toMatch(new RegExp(`<button [^>]*class="son"[^>]*data-son="${BASE}sons/calandreta-del-pastel\.mp3"`));
+    }
+  });
+
+  it("l'accueil fait entendre « Nòstra escòla » à côté de son titre, et les sons sont publiés", () => {
+    for (const page of ['index.html', 'oc/index.html']) {
+      expect(readFileSync(join(DIST, page), 'utf8'), page).toMatch(new RegExp(`<h1>[^<]*<button [^>]*class="son"[^>]*data-son="${BASE}sons/nostra-escola\.mp3"`));
+    }
+    for (const son of ['calandreta-del-pastel.mp3', 'nostra-escola.mp3']) expect(existsSync(join(DIST, 'sons', son)), son).toBe(true);
+  });
+
   it("l'interface d'édition /admin est publiée", () => {
     expect(existsSync(join(DIST, 'admin/index.html'))).toBe(true);
     expect(existsSync(join(DIST, 'admin/config.yml'))).toBe(true);

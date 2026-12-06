@@ -9,6 +9,7 @@ import menuSite from '../data/menu.json';
 import { lienSite } from '../lib/url.js';
 import { enLangue, TEXTES } from '../lib/langue.js';
 import { enVersion } from '../lib/traduction';
+import Son from '../components/Son.astro';
 
 // langue : 'fr' (pages à la racine) ou 'oc' (pages sous /oc/) ; traduit : false si la page occitane montre le français.
 interface Props { titre: string; description?: string; langue?: 'fr' | 'oc'; traduit?: boolean; accueil?: boolean }
@@ -89,7 +90,7 @@ const titreComplet = accueil ? t.titreAccueil : `${titre} | Calandreta del Past�
     <footer class="pied">
       <div class="conteneur">
         <div>
-          <h2>Calandreta del Pastèl</h2>
+          <h2>Calandreta del Pastèl <Son fichier="calandreta-del-pastel.mp3" texte="Calandreta del Pastèl" langue={langue} /></h2>
           <p>{infos.adresse}</p>
           {infos.telephone && <p><a href={`tel:${infos.telephone.replaceAll(' ', '')}`}>{infos.telephone}</a></p>}
           <p><a href={`mailto:${infos.emails.at(-1)?.adresse}`}>{infos.emails.at(-1)?.adresse}</a></p>
@@ -114,6 +115,13 @@ const titreComplet = accueil ? t.titreAccueil : `${titre} | Calandreta del Past�
     <script>
       const bouton = document.querySelector('.bouton-menu');
       const menu = document.getElementById('menu');
+      // Boutons haut-parleur (composant Son) : un seul son à la fois.
+      let lecture: HTMLAudioElement | undefined;
+      document.querySelectorAll<HTMLButtonElement>('button.son').forEach((b) => b.addEventListener('click', () => {
+        lecture?.pause();
+        lecture = new Audio(b.dataset.son);
+        lecture.play();
+      }));
       bouton?.addEventListener('click', () => {
         const ouvert = menu?.classList.toggle('ouvert');
         bouton.setAttribute('aria-expanded', String(ouvert));
