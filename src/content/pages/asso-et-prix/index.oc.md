@@ -36,7 +36,7 @@ L'investiment de cada familha es doncas important, se comparam amb lo sistèma t
 
 Las calandretas son d'escòlas gratuitas, per que lo mai de mond ne pòscan profechar. Pasmens, per permetre a l'associacion de finançar tot lo foncionament de l'escòla (lòguer, presa en carga periescolara) en un temps ont los finançaments s'amermon, una participacion forfetària per cada familha es estada votada en assemblada generala : l'esperam la mai accessibla possibla.
 
-**Participacion forfetària (votada al CA del 30/06/26) :**
+**Participacion forfetària annadièra (votada al CA del 30/06/26) :**
 
 | Quocient familial | 1 enfant | 2 enfants | 3 enfants |
 | --- | --- | --- | --- |

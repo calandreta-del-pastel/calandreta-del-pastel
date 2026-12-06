@@ -37,7 +37,7 @@ L'investissement de chaque famille est donc important, si l'on compare au systè
 
 Les calandretas sont des écoles gratuites afin de permettre au plus grand nombre d'en bénéficier. Cependant, afin de permettre à l'association de financer l'ensemble du fonctionnement de l'école (loyer, prise en charge périscolaire) en un temps où les financements se tarissent, un montant de participation forfaitaire pour chaque famille a été voté en assemblée générale : nous l'espérons le plus accessible possible.
 
-**Montant de participation forfaitaire (voté au CA du 30/06/26) :**
+**Montant annuel de participation forfaitaire (voté au CA du 30/06/26) :**
 
 | Quotient familial | 1 enfant | 2 enfants | 3 enfants |
 | --- | --- | --- | --- |

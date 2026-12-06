@@ -259,4 +259,14 @@ describe('site construit', () => {
     const html = readFileSync(join(DIST, 'evenements/index.html'), 'utf8');
     for (const titre of ['Concert Nadau', 'Carnaval', 'Total Festum', 'Loto']) expect(html).toContain(titre);
   });
+
+  it('la participation forfaitaire est annoncée comme annuelle, en français et en occitan', () => {
+    expect(readFileSync(join(DIST, 'asso-et-prix/index.html'), 'utf8')).toContain('Montant annuel de participation forfaitaire');
+    expect(readFileSync(join(DIST, 'oc/asso-et-prix/index.html'), 'utf8')).toContain('Participacion forfetària annadièra');
+  });
+
+  it("l'après-midi de classe va de 13 h 30 à 16 h 30, en français et en occitan", () => {
+    expect(readFileSync(join(DIST, 'contact/index.html'), 'utf8')).toContain('9 h – 12 h et 13 h 30 – 16 h 30');
+    expect(readFileSync(join(DIST, 'oc/contact/index.html'), 'utf8')).toContain('9 h – 12 h e 13 h 30 – 16 h 30');
+  });
 });
