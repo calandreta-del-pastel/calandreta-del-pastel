@@ -79,7 +79,7 @@ main { padding: 2.5rem 0 4rem; }
 .points a { color: inherit; }
 .actualite { background: var(--rose); border-radius: 1.25rem; padding: 1.5rem; margin: 2.5rem 0; text-align: center; }
 .actualite h2 { margin-top: 0; }
-.actualite img { border-radius: .75rem; max-width: 28rem; width: 100%; }
+.actualite .grille { text-align: left; }
 .encart-contact { background: var(--vert); color: #fff; border-radius: 1.25rem; padding: 2rem; margin-top: 3rem; }
 .encart-contact h2 { color: #fff; margin-top: 0; }
 .encart-contact a { color: #fff; }

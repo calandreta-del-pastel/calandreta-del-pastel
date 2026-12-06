@@ -13,10 +13,9 @@ points:
   - texte: Associative
     lien: /asso-et-prix/
   - texte: Sous contrat
-actualite:
-  image: ./actualite.jpg
-  alt: "Places disponibles 2026-2027 en petite et moyenne section"
-  lien: https://www.helloasso.com/associations/vaure-oc/evenements/baleti-remi-geffroy-et-frezinat
+a_la_une:
+  - 2027-01-16-bal-occitan-fresquel
+  - 2027-06-12-grand-bal-trad-et-stage-de-danse
 ---
 
 ## Qu'est-ce qu'une Calandreta ?

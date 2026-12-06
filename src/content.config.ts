@@ -17,7 +17,7 @@ const pages = defineCollection({
         .optional(),
       // Accueil uniquement
       points: z.array(z.object({ texte: z.string(), lien: z.string().optional() })).optional(),
-      actualite: z.object({ image: image(), alt: z.string(), lien: z.string().optional() }).optional(),
+      a_la_une: z.array(z.string()).optional(), // dossiers des événements montrés dans l'encart Actualités
     }),
 });
 

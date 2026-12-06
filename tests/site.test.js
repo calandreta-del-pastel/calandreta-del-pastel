@@ -120,6 +120,27 @@ describe('site construit', () => {
     });
   });
 
+  it("dans /admin, l'encart Actualités de l'accueil se remplit en choisissant des événements", () => {
+    const config = readFileSync(join(DIST, 'admin/config.yml'), 'utf8');
+    expect(config).toMatch(/name: a_la_une, label: [^}]*widget: relation, collection: evenements, multiple: true/);
+    expect(config).not.toMatch(/name: actualite\b/);
+  });
+
+  it("l'encart Actualités de l'accueil montre les événements choisis, dans l'ordre", () => {
+    const md = readFileSync(new URL('../src/content/pages/accueil/index.md', import.meta.url), 'utf8');
+    const ids = [...(md.match(/^a_la_une:\n((?:  - .*\n)+)/m)?.[1] ?? '').matchAll(/  - (\S+)/g)].map((m) => m[1]);
+    expect(ids.length).toBeGreaterThan(0);
+    const titres = ids.map((id) => {
+      const ev = readFileSync(new URL(`../src/content/evenements/${id}/index.md`, import.meta.url), 'utf8');
+      return ev.match(/^titre: "?(.+?)"?$/m)[1];
+    });
+    const html = readFileSync(join(DIST, 'index.html'), 'utf8');
+    const encart = html.match(/<section class="actualite"[\s\S]*?<\/section>/)?.[0] ?? '';
+    const positions = titres.map((t) => encart.indexOf(t));
+    expect(positions.every((p) => p >= 0), titres.join(', ')).toBe(true);
+    expect(positions).toEqual([...positions].sort((a, b) => a - b));
+  });
+
   it('la page Événements liste les événements de la saison', () => {
     const html = readFileSync(join(DIST, 'evenements/index.html'), 'utf8');
     for (const titre of ['Concert Nadau', 'Carnaval', 'Total Festum', 'Loto']) expect(html).toContain(titre);

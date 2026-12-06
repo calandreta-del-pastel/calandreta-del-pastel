@@ -82,14 +82,7 @@ collections:
             fields:
               - { name: texte, label: Texte }
               - { name: lien, label: Lien, required: false, hint: 'Ex. : /pedagogie/' }
-          - name: actualite
-            label: Actualité (encart rose)
-            widget: object
-            required: false
-            fields:
-              - { name: image, label: Image, widget: image }
-              - { name: alt, label: Description de l'image }
-              - { name: lien, label: Lien, required: false }
+          - { name: a_la_une, label: Actualités (encart rose), widget: relation, collection: evenements, multiple: true, required: false, value_field: '{{slug}}', display_fields: ['{{date}} – {{titre}}'], search_fields: [titre], hint: "Choisissez les événements à mettre en avant sur l'accueil, dans l'ordre d'affichage. Vide : l'encart n'apparaît pas." }
           - { name: body, label: Texte, widget: markdown }
       - name: pedagogie
         label: Pédagogie

@@ -1,6 +1,6 @@
 ---
-import { Image } from 'astro:assets';
 import { getEntry, render } from 'astro:content';
+import CarteEvenement from '../components/CarteEvenement.astro';
 import Base from '../layouts/Base.astro';
 import Bandeau from '../components/Bandeau.astro';
 import infos from '../data/infos.json';
@@ -8,7 +8,13 @@ import { lienSite } from '../lib/url.js';
 
 const page = (await getEntry('pages', 'accueil'))!;
 const { Content } = await render(page);
-const { description, image, image_alt, points = [], actualite } = page.data;
+const { description, image, image_alt, points = [], a_la_une = [] } = page.data;
+// Un événement choisi puis supprimé bloque la construction (et donc la publication) plutôt que de disparaître sans bruit.
+const aLaUne = await Promise.all(a_la_une.map(async (id) => {
+  const ev = await getEntry('evenements', id);
+  if (!ev) throw new Error(`Accueil, encart Actualités : événement « ${id} » introuvable`);
+  return ev;
+}));
 ---
 <Base titre="Accueil" description={description}>
   <Bandeau titre="Notre école" image={image} alt={image_alt}>
@@ -17,12 +23,10 @@ const { description, image, image_alt, points = [], actualite } = page.data;
     </ul>
   </Bandeau>
 
-  {actualite && (
+  {aLaUne.length > 0 && (
     <section class="actualite">
       <h2>Actualités</h2>
-      {actualite.lien
-        ? <a href={lienSite(actualite.lien)}><Image src={actualite.image} alt={actualite.alt} width={900} /></a>
-        : <Image src={actualite.image} alt={actualite.alt} width={900} />}
+      <ul class="grille">{aLaUne.map((e) => <CarteEvenement evenement={e} />)}</ul>
     </section>
   )}
 
