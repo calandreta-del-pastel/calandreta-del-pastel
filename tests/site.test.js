@@ -106,6 +106,11 @@ describe('site construit', () => {
     expect(cartes.find((c) => c.includes('Grand Bal Trad'))).toMatch(/^<li class="carte paysage">/);
     expect(cartes.find((c) => c.includes('Fresquel'))).toMatch(/^<li class="carte">/);
   });
+  it('La Passem garde une carte de taille normale dans les événements (logo réduit sur fond vertical)', () => {
+    const html = readFileSync(join(DIST, 'evenements', 'index.html'), 'utf8');
+    const cartes = html.match(/<li class="carte[^"]*">[\s\S]*?<\/li>/g);
+    expect(cartes.find((c) => c.includes('La Passem'))).toMatch(/^<li class="carte">/);
+  });
 
   it("l'accueil propose le documentaire audio de Résonance Sonore (2024), en français et en occitan", () => {
     for (const page of ['index.html', 'oc/index.html']) {
