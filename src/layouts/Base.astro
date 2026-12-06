@@ -43,6 +43,8 @@ const titreComplet = accueil ? t.titreAccueil : `${titre} | Calandreta del Past√
     <meta property="og:title" content={titreComplet} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={new URL(logo.src, Astro.site)} />
+    <!-- Fr√©quentation (sans cookie) : https://calandreta-del-pastel.goatcounter.com -->
+    <script is:inline data-goatcounter="https://calandreta-del-pastel.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
   </head>
   <body>
     <a class="lien-evitement" href="#contenu">{t.allerAuContenu}</a>

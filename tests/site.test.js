@@ -115,6 +115,12 @@ describe('site construit', () => {
     }
   });
 
+  it.each(PAGES)('la page /%s compte ses visites (GoatCounter), en français et en occitan', (page) => {
+    for (const fichier of [join(DIST, page, 'index.html'), join(DIST, 'oc', page, 'index.html')]) {
+      expect(readFileSync(fichier, 'utf8'), fichier).toContain('<script data-goatcounter="https://calandreta-del-pastel.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>');
+    }
+  });
+
   it("l'interface d'édition /admin est publiée", () => {
     expect(existsSync(join(DIST, 'admin/index.html'))).toBe(true);
     expect(existsSync(join(DIST, 'admin/config.yml'))).toBe(true);
