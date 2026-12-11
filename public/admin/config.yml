@@ -67,6 +67,8 @@ collections:
       - { name: titre, label: Titre, i18n: true, hint: 'Ex. : Balèti de printemps' }
       - { name: date, label: Date, widget: datetime, type: date }
       - { name: date_affichee, label: Date affichée, required: false, i18n: true, hint: "Si la date exacte n'est pas connue : texte affiché à la place, ex. « Fin mars 2027 ». La date ci-dessus sert alors seulement au classement." }
+      - { name: annule, label: Annulé, widget: boolean, required: false, hint: "Coché : une croix sur l'affiche et la date barrée." }
+      - { name: nouvelle_date, label: Nouvelle date, required: false, i18n: true, hint: "Si l'événement est déplacé : texte affiché sous la date, ex. « 22 janvier ? »." }
       - { name: horaire, label: Horaire, required: false, i18n: true, hint: 'Ex. : 20 h 30, ou « Dès 14 h »' }
       - { name: lieu, label: Lieu, i18n: true, hint: "Ex. : Halle d'Occitanie, Lavaur" }
       - { name: affiche, label: Affiche, widget: image, required: false, hint: 'Image verticale de préférence (JPG ou PNG).' }

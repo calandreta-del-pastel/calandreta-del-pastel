@@ -33,6 +33,8 @@ const evenements = defineCollection({
       lieu: z.string(),
       affiche: image().optional(),
       lien: z.string().optional(), // adresse complète (HelloAsso…) ou page du site (/archives/…/)
+      annule: z.boolean().optional(), // croix sur l'affiche, date barrée
+      nouvelle_date: z.string().optional(), // ex. « 22 janvier ? » : affichée sous la date d'origine
     }),
 });
 
@@ -53,6 +55,7 @@ const evenements_oc = defineCollection({
   schema: z.object({
     titre: z.string().optional(),
     date_affichee: z.string().optional(),
+    nouvelle_date: z.string().optional(),
     horaire: z.string().optional(),
     lieu: z.string().optional(),
   }),

@@ -72,6 +72,9 @@ export const TEXTES = {
     horaires: 'Horaires',
     pasTraduit: '',
     ecouter: 'Écouter',
+    annule: 'Annulé',
+    nouvelleDate: 'Nouvelle date',
+    plus: 'En savoir plus',
   },
   oc: {
     accueil: 'Acuèlh',
@@ -101,6 +104,9 @@ export const TEXTES = {
     contact: 'Contacte',
     horaires: 'Oraris',
     ecouter: 'Escotar',
+    annule: 'Anullat',
+    nouvelleDate: 'Data novèla',
+    plus: 'Ne saber mai',
     pasTraduit: 'Aqueste tèxte es pas encara traduch en occitan : vaquí la version francesa.',
   },
 };

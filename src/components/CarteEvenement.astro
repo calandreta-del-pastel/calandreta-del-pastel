@@ -7,17 +7,24 @@ import { dateLongue, enLangue, TEXTES } from '../lib/langue.js';
 import { enVersion } from '../lib/traduction';
 interface Props { evenement: CollectionEntry<'evenements'>; langue?: 'fr' | 'oc' }
 const { evenement, langue = 'fr' } = Astro.props;
+const t = TEXTES[langue];
 const { donnees, texte } = await enVersion('evenements', evenement, langue);
-const { titre, date, date_affichee, horaire, lieu, affiche, lien } = donnees;
+const { titre, date, date_affichee, horaire, lieu, affiche, lien, annule, nouvelle_date } = donnees;
 const { Content } = await render(texte);
 const jour = date_affichee ?? dateLongue(date, langue);
+// Texte replié sous « En savoir plus » : les cartes gardent la même hauteur et restent alignées.
+const aDuTexte = Boolean(texte.body?.trim());
+const alt = `${t.affiche} : ${titre}`;
 ---
-<li class:list={['carte', { paysage: affiche && affiche.width > affiche.height }]}>
-  {affiche && <Image src={affiche} alt={`${TEXTES[langue].affiche} : ${titre}`} width={480} />}
+<li class:list={['carte', { paysage: affiche && affiche.width > affiche.height, annule }]}>
+  {annule
+    ? <figure class="affiche">{affiche && <Image src={affiche} alt={alt} width={480} />}<span class="tampon">{t.annule}</span></figure>
+    : affiche && <Image src={affiche} alt={alt} width={480} />}
   <div>
     <h3>{lien ? <a href={lienSite(enLangue(lien, langue))}>{titre}</a> : titre}</h3>
-    <p class="date">{jour}{horaire && ` · ${horaire}`}</p>
+    <p class="date">{annule ? <del>{jour}</del> : jour}{horaire && ` · ${horaire}`}</p>
+    {nouvelle_date && <p class="nouvelle-date">{t.nouvelleDate} : {nouvelle_date}</p>}
     <p class="lieu">{lieu}</p>
-    <TexteEnLangue langue={langue}><Content /></TexteEnLangue>
+    {aDuTexte && <details class="plus"><summary>{t.plus}</summary><TexteEnLangue langue={langue}><Content /></TexteEnLangue></details>}
   </div>
 </li>

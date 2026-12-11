@@ -141,3 +141,13 @@ main { padding: 2.5rem 0 4rem; }
 .deux-assos img { height: clamp(4rem, 18vw, 7rem); width: auto; margin: 0; }
 .lien-assos { position: relative; flex: none; width: clamp(2.5rem, 8vw, 4rem); border-top: 3px dotted var(--corail); }
 .lien-assos::after { content: '♥'; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -55%); color: var(--corail); background: var(--fond, #fffdf9); padding: 0 .2rem; font-size: 1.3rem; line-height: 1; }
+
+/* Cartes d'événement : texte replié, événement annulé (croix sur l'affiche, date barrée) */
+.carte .plus summary { cursor: pointer; margin-top: .5rem; font-weight: 700; color: var(--vert-fonce); }
+.carte .affiche { position: relative; margin: 0; overflow: hidden; }
+.carte .affiche::before, .carte .affiche::after { content: ''; position: absolute; left: 50%; top: 50%; width: 170%; height: .45rem; background: var(--corail); opacity: .85; }
+.carte .affiche::before { transform: translate(-50%, -50%) rotate(53deg); }
+.carte .affiche::after { transform: translate(-50%, -50%) rotate(-53deg); }
+.carte.annule img { filter: grayscale(.7); opacity: .6; }
+.tampon { position: absolute; top: 1rem; left: 50%; z-index: 1; transform: translateX(-50%) rotate(-6deg); background: #fff; color: var(--corail); border: 3px solid var(--corail); border-radius: .4rem; padding: .15rem .8rem; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; }
+.carte .nouvelle-date { margin: .25rem 0 0; font-weight: 700; color: var(--vert-fonce); }

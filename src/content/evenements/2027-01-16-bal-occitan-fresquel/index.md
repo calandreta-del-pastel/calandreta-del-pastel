@@ -4,6 +4,8 @@ date: 2027-01-16
 horaire: "21 h"
 lieu: "Halle d'Occitanie, Lavaur"
 affiche: ./affiche.png
+annule: true
+nouvelle_date: "22 janvier ?"
 ---
 
 La Calandreta del Pastèl vous donne rendez-vous à la Halle d'Occitanie pour un bal avec le groupe audois Fresquel !

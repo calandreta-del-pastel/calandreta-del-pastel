@@ -104,7 +104,7 @@ describe('site construit', () => {
     const html = readFileSync(join(DIST, 'index.html'), 'utf8');
     const cartes = html.match(/<li class="carte[^"]*">[\s\S]*?<\/li>/g);
     expect(cartes.find((c) => c.includes('Grand Bal Trad'))).toMatch(/^<li class="carte paysage">/);
-    expect(cartes.find((c) => c.includes('Fresquel'))).toMatch(/^<li class="carte">/);
+    expect(cartes.find((c) => c.includes('Portes ouvertes'))).toMatch(/^<li class="carte">/);
   });
   it('La Passem garde une carte de taille normale dans les événements (logo réduit sur fond vertical)', () => {
     const html = readFileSync(join(DIST, 'evenements', 'index.html'), 'utf8');
@@ -302,6 +302,33 @@ describe('site construit', () => {
       expect(duo, page).toMatch(/<img [^>]*alt="[^"]*Calandreta del Pastèl[^"]*"[\s\S]*class="lien-assos"[\s\S]*<img [^>]*alt="[^"]*VauréOC[^"]*"/);
       expect(html.indexOf('class="deux-assos"'), page).toBeLessThan(html.indexOf('VauréOC, l'));
     }
+  });
+
+  it("les cartes d'événement replient leur texte sous « En savoir plus » pour rester alignées", () => {
+    for (const [page, plus] of [['evenements/index.html', 'En savoir plus'], ['oc/evenements/index.html', 'Ne saber mai']]) {
+      const cartes = readFileSync(join(DIST, page), 'utf8').match(/<li class="carte[^"]*">[\s\S]*?<\/li>/g);
+      const fresquel = cartes.find((c) => c.includes('Fresquel'));
+      expect(fresquel, page).toMatch(new RegExp(`<details class="plus"><summary>${plus}</summary>[\\s\\S]*Jeannette Gontié[\\s\\S]*</details>`));
+      expect(cartes.every((c) => !/<p>/.test(c.replace(/<details[\s\S]*?<\/details>/g, '').replace(/<p class="[^"]*">/g, ''))), page).toBe(true);
+    }
+  });
+
+  it('le bal du 16 janvier est annulé : croix, date barrée et « 22 janvier ? »', () => {
+    for (const [page, annule, jour, nouvelle] of [
+      ['evenements/index.html', 'Annulé', 'samedi 16 janvier 2027', 'Nouvelle date : 22 janvier ?'],
+      ['oc/evenements/index.html', 'Anullat', 'dissabte 16 de genièr de 2027', 'Data novèla : 22 de genièr ?'],
+    ]) {
+      const cartes = readFileSync(join(DIST, page), 'utf8').match(/<li class="carte[^"]*">[\s\S]*?<\/li>/g);
+      const bal = cartes.find((c) => c.includes('Fresquel'));
+      expect(bal, page).toMatch(/^<li class="carte annule">/);
+      expect(bal, page).toContain(`<span class="tampon">${annule}</span>`);
+      expect(bal, page).toContain(`<del>${jour}</del>`);
+      expect(bal, page).toContain(nouvelle);
+      expect(cartes.filter((c) => c.includes('class="carte annule"')).length, page).toBe(1);
+    }
+    const admin = readFileSync(join(DIST, 'admin/config.yml'), 'utf8');
+    expect(admin).toMatch(/name: annule, label: [^}]*widget: boolean/);
+    expect(admin).toMatch(/name: nouvelle_date, label: [^}]*i18n: true/);
   });
 
   it('la participation forfaitaire est annoncée comme annuelle, en français et en occitan', () => {
