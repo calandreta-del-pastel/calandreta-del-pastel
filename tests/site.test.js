@@ -295,6 +295,15 @@ describe('site construit', () => {
     }
   });
 
+  it('Asso et prix montre les logos des deux associations, reliés, avant le texte', () => {
+    for (const page of ['asso-et-prix/index.html', 'oc/asso-et-prix/index.html']) {
+      const html = readFileSync(join(DIST, page), 'utf8');
+      const duo = html.match(/<div class="deux-assos">[\s\S]*?<\/div>/)?.[0] ?? '';
+      expect(duo, page).toMatch(/<img [^>]*alt="[^"]*Calandreta del Pastèl[^"]*"[\s\S]*class="lien-assos"[\s\S]*<img [^>]*alt="[^"]*VauréOC[^"]*"/);
+      expect(html.indexOf('class="deux-assos"'), page).toBeLessThan(html.indexOf('VauréOC, l'));
+    }
+  });
+
   it('la participation forfaitaire est annoncée comme annuelle, en français et en occitan', () => {
     expect(readFileSync(join(DIST, 'asso-et-prix/index.html'), 'utf8')).toContain('Montant annuel de participation forfaitaire');
     expect(readFileSync(join(DIST, 'oc/asso-et-prix/index.html'), 'utf8')).toContain('Participacion forfetària annadièra');

@@ -135,3 +135,9 @@ main { padding: 2.5rem 0 4rem; }
 .pied p { margin: 0 0 .4rem; }
 .pied .reseaux { display: flex; gap: .75rem; }
 .pied .reseaux svg { width: 1.75rem; height: 1.75rem; fill: #fff; }
+
+/* Asso et prix : logos des deux associations, reliés par un pointillé et un cœur */
+.deux-assos p { display: flex; align-items: center; justify-content: center; gap: .75rem; }
+.deux-assos img { height: clamp(4rem, 18vw, 7rem); width: auto; margin: 0; }
+.lien-assos { position: relative; flex: none; width: clamp(2.5rem, 8vw, 4rem); border-top: 3px dotted var(--corail); }
+.lien-assos::after { content: '♥'; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -55%); color: var(--corail); background: var(--fond, #fffdf9); padding: 0 .2rem; font-size: 1.3rem; line-height: 1; }
