@@ -4,9 +4,15 @@ description: Vida associativa, comissions e fraisses escolars de la Calandreta d
 image_alt: Fèsta de l'escòla
 ---
 
+L'escòla repausa sus doas associacions. La Calandreta del Pastèl, associacion d'interès general, assegura lo foncionament de l'escòla. VauréOC, l'associacion culturala, s'ocupa dels eveniments e fa viure la cultura occitana.
+
 ## Vida associativa
 
 ### Las comissions
+
+#### Burèu
+
+Lo burèu gerís las doas associacions. Recampa los presidents de la Calandreta del Pastèl e de VauréOC, e tanben los tresaurièrs e los secretaris, que son los meteisses per las doas associacions.
 
 #### Ressorsas umanas
 

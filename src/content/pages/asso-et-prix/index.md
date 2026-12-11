@@ -5,9 +5,15 @@ image: ./vie-associative.jpg
 image_alt: Fête de l'école
 ---
 
+L'école repose sur deux associations. La Calandreta del Pastèl, association d'intérêt général, assure le fonctionnement de l'école. VauréOC, l'association culturelle, s'occupe des événements et fait vivre la culture occitane.
+
 ## Vie associative
 
 ### Les commissions
+
+#### Bureau
+
+Le bureau gère les deux associations. Il réunit les présidents de la Calandreta del Pastèl et de VauréOC, ainsi que les trésoriers et les secrétaires, qui sont les mêmes pour les deux associations.
 
 #### Ressources humaines
 

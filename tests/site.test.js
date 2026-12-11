@@ -282,6 +282,19 @@ describe('site construit', () => {
     expect(existsSync(join(DIST, 'sons', 'evenements.wav'))).toBe(true);
   });
 
+  it("Asso et prix présente d'abord les deux associations, puis le Bureau en tête des commissions", () => {
+    for (const [page, interet, vie, bureau, rh] of [
+      ['asso-et-prix/index.html', 'intérêt général', 'Vie associative', 'Bureau', 'Ressources humaines'],
+      ['oc/asso-et-prix/index.html', 'interès general', 'Vida associativa', 'Burèu', 'Ressorsas umanas'],
+    ]) {
+      const texte = readFileSync(join(DIST, page), 'utf8').replace(/&#39;/g, "'");
+      const intro = texte.slice(0, texte.indexOf(`>${vie}</h2>`));
+      expect(intro, page).toContain(interet);
+      expect(intro, page).toContain('VauréOC');
+      expect(texte, page).toMatch(new RegExp(`<h4[^>]*>${bureau}</h4>[\\s\\S]*<h4[^>]*>${rh}</h4>`));
+    }
+  });
+
   it('la participation forfaitaire est annoncée comme annuelle, en français et en occitan', () => {
     expect(readFileSync(join(DIST, 'asso-et-prix/index.html'), 'utf8')).toContain('Montant annuel de participation forfaitaire');
     expect(readFileSync(join(DIST, 'oc/asso-et-prix/index.html'), 'utf8')).toContain('Participacion forfetària annadièra');
