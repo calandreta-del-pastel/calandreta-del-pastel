@@ -15,6 +15,7 @@ points:
   - texte: Sous contrat
 a_la_une:
   - 2027-01-16-bal-occitan-fresquel
+  - 2027-01-30-portes-ouvertes
   - 2027-06-12-grand-bal-trad-et-stage-de-danse
 ---
 

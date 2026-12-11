@@ -239,6 +239,13 @@ describe('site construit', () => {
     expect(positions).toEqual([...positions].sort((a, b) => a - b));
   });
 
+  it("les portes ouvertes du 30 janvier 2027 sont dans l'encart Actualités, en français et en occitan", () => {
+    for (const [page, titre] of [['index.html', "Portes ouvertes de l&#39;école"], ['oc/index.html', "Pòrtas dobèrtas de l&#39;escòla"]]) {
+      const encart = readFileSync(join(DIST, page), 'utf8').match(/<section class="actualite"[\s\S]*?<\/section>/)?.[0] ?? '';
+      expect(encart, page).toContain(titre);
+    }
+  });
+
   it("le téléphone d'Infos pratiques est facultatif : vide, il n'apparaît nulle part", () => {
     const infos = JSON.parse(readFileSync(new URL('../src/data/infos.json', import.meta.url), 'utf8'));
     expect(infos.telephone ?? '').toBe('');
