@@ -32,6 +32,22 @@ const ici = Astro.url.pathname;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const chemin = ici.startsWith(base) ? ici.slice(base.length) || '/' : ici;
 const titreComplet = accueil ? t.titreAccueil : `${titre} | Calandreta del Pastèl`;
+// Référencement : adresse canonique de la page et de ses versions de langue.
+const adresse = (c: string) => new URL(lienSite(c), Astro.site).href;
+// Fiche de l'école pour les moteurs de recherche (accueil seulement), d'après les Infos pratiques.
+const [rue, villeCp = ''] = infos.adresse.split(/,\s*(?=\d{5})/);
+const ecole = accueil && {
+  '@context': 'https://schema.org',
+  '@type': 'School',
+  name: 'Calandreta del Pastèl',
+  description: t.descriptionSite,
+  url: adresse('/'),
+  logo: new URL(logo.src, Astro.site).href,
+  email: infos.emails.at(-1)?.adresse,
+  ...(infos.telephone && { telephone: infos.telephone }),
+  address: { '@type': 'PostalAddress', streetAddress: rue, postalCode: villeCp.slice(0, 5), addressLocality: villeCp.slice(6), addressCountry: 'FR' },
+  sameAs: [infos.facebook, infos.instagram].filter(Boolean),
+};
 ---
 <!doctype html>
 <html lang={langue}>
@@ -41,6 +57,11 @@ const titreComplet = accueil ? t.titreAccueil : `${titre} | Calandreta del Past�
     <title>{titreComplet}</title>
     <meta name="description" content={description} />
     <link rel="icon" type="image/png" href={symbole.src} />
+    <link rel="canonical" href={adresse(chemin)} />
+    <link rel="alternate" hreflang="fr" href={adresse(enLangue(chemin, 'fr'))} />
+    <link rel="alternate" hreflang="oc" href={adresse(enLangue(chemin, 'oc'))} />
+    <link rel="alternate" hreflang="x-default" href={adresse(enLangue(chemin, 'fr'))} />
+    {ecole && <script type="application/ld+json" set:html={JSON.stringify(ecole)} />}
     <meta property="og:title" content={titreComplet} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={new URL(logo.src, Astro.site)} />

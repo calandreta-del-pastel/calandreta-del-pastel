@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /admin/
+
+Sitemap: https://calandreta-del-pastel.fr/sitemap-index.xml
