@@ -313,6 +313,14 @@ describe('site construit', () => {
     }
   });
 
+  it("l'atelier de danse du bal Fresquel reste visible sur la carte, hors « En savoir plus »", () => {
+    for (const [page, atelier] of [['evenements/index.html', 'Atelier de danse 17h30 – 19h'], ['oc/evenements/index.html', 'Talhièr de dança 17h30 – 19h']]) {
+      const cartes = readFileSync(join(DIST, page), 'utf8').match(/<li class="carte[^"]*">[\s\S]*?<\/li>/g);
+      const visible = cartes.find((c) => c.includes('Fresquel')).replace(/<details[\s\S]*?<\/details>/, '');
+      expect(visible, page).toContain(atelier);
+    }
+  });
+
   it('le bal du 16 janvier est annulé : croix, date barrée et « 22 janvier ? »', () => {
     for (const [page, annule, jour, nouvelle] of [
       ['evenements/index.html', 'Annulé', 'samedi 16 janvier 2027', 'Nouvelle date : 22 janvier ?'],

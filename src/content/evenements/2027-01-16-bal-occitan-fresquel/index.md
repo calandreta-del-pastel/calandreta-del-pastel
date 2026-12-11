@@ -1,7 +1,7 @@
 ---
 titre: "Bal occitan avec Fresquel"
 date: 2027-01-16
-horaire: "21 h"
+horaire: "Atelier de danse 17h30 – 19h, bal 21h"
 lieu: "Halle d'Occitanie, Lavaur"
 affiche: ./affiche.png
 annule: true

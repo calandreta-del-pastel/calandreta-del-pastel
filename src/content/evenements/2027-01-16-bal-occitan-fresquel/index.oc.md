@@ -2,6 +2,7 @@
 titre: "Balèti occitan amb Fresquel"
 lieu: "Hala d'Occitània, La Vaur"
 nouvelle_date: "22 de genièr ?"
+horaire: "Talhièr de dança 17h30 – 19h, bal 21h"
 ---
 
 La Calandreta del Pastèl vos dona rendètz-vos a la Hala d'Occitània per un balèti amb lo grop audenc Fresquel !
