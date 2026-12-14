@@ -1,6 +1,6 @@
 ---
 titre: "Vide-grenier de printemps"
-date: 2027-04-25
+date: 2027-04-11
 horaire: "8 h – 18 h"
 lieu: "Allées Jean Jaurès, Lavaur"
 affiche: ./affiche.jpg

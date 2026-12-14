@@ -74,6 +74,7 @@ export const TEXTES = {
     ecouter: 'Écouter',
     annule: 'Annulé',
     nouvelleDate: 'Nouvelle date',
+    auLieuDu: 'au lieu du ',
     plus: 'En savoir plus',
   },
   oc: {
@@ -106,6 +107,7 @@ export const TEXTES = {
     ecouter: 'Escotar',
     annule: 'Anullat',
     nouvelleDate: 'Data novèla',
+    auLieuDu: '',
     plus: 'Ne saber mai',
     pasTraduit: 'Aqueste tèxte es pas encara traduch en occitan : vaquí la version francesa.',
   },

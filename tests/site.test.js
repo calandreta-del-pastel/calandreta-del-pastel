@@ -262,10 +262,25 @@ describe('site construit', () => {
   it("un événement peut afficher une date approximative (« Fin mars 2027 ») à la place du jour exact", () => {
     const admin = readFileSync(join(DIST, 'admin/config.yml'), 'utf8');
     expect(admin).toMatch(/name: date_affichee, label: [^}]*required: false/);
+  });
+
+  it("pas de Total Festum annoncé en 2027 (prochaine édition : juin 2028, à l'Évêché)", () => {
     const html = readFileSync(join(DIST, 'evenements/index.html'), 'utf8');
-    const carte = html.split('<li class="carte">').find((c) => c.includes('>Carnaval<') && c.includes('Fin mars 2027'));
-    expect(carte, 'carte du carnaval avec « Fin mars 2027 »').toBeDefined();
-    expect(carte).not.toMatch(/27 mars 2027/i);
+    const aVenir = html.slice(html.indexOf('À venir'), html.indexOf('Déjà passés'));
+    expect(aVenir).not.toContain('Total Festum');
+  });
+
+  it('carnaval et vide-grenier de printemps 2027 aux dates réservées avec le service manifestation', () => {
+    for (const [page, carnaval, videGrenier, halle] of [
+      ['evenements/index.html', 'samedi 20 mars 2027', 'dimanche 11 avril 2027', "Halle d'Occitanie"],
+      ['oc/evenements/index.html', 'dissabte 20 de març de 2027', "dimenge 11 d'abril de 2027", "Hala d'Occitània"],
+    ]) {
+      const cartes = readFileSync(join(DIST, page), 'utf8').replace(/&#39;/g, "'").match(/<li class="carte[^"]*">[\s\S]*?<\/li>/g);
+      const carte = cartes.find((c) => c.includes('>Carnaval<'));
+      expect(carte, page).toContain(carnaval);
+      expect(carte, page).toContain(halle);
+      expect(cartes.find((c) => c.includes(videGrenier)), page).toBeDefined();
+    }
   });
 
   it('la page Événements liste les événements de la saison', () => {
@@ -321,22 +336,34 @@ describe('site construit', () => {
     }
   });
 
-  it('le bal du 16 janvier est annulé : croix, date barrée et « 22 janvier ? »', () => {
-    for (const [page, annule, jour, nouvelle] of [
-      ['evenements/index.html', 'Annulé', 'samedi 16 janvier 2027', 'Nouvelle date : 22 janvier ?'],
-      ['oc/evenements/index.html', 'Anullat', 'dissabte 16 de genièr de 2027', 'Data novèla : 22 de genièr ?'],
-    ]) {
-      const cartes = readFileSync(join(DIST, page), 'utf8').match(/<li class="carte[^"]*">[\s\S]*?<\/li>/g);
-      const bal = cartes.find((c) => c.includes('Fresquel'));
-      expect(bal, page).toMatch(/^<li class="carte annule">/);
-      expect(bal, page).toContain(`<span class="tampon">${annule}</span>`);
-      expect(bal, page).toContain(`<del>${jour}</del>`);
-      expect(bal, page).toContain(nouvelle);
-      expect(cartes.filter((c) => c.includes('class="carte annule"')).length, page).toBe(1);
-    }
+  it('un événement peut être marqué annulé, avec une nouvelle date (champs de /admin)', () => {
     const admin = readFileSync(join(DIST, 'admin/config.yml'), 'utf8');
     expect(admin).toMatch(/name: annule, label: [^}]*widget: boolean/);
     expect(admin).toMatch(/name: nouvelle_date, label: [^}]*i18n: true/);
+  });
+
+  it("le bal Fresquel passe au 22 janvier : ancienne date barrée, infos lisibles, pas de tampon (l'affiche porte « Changement de date »)", () => {
+    for (const [page, nouveau, ancien, avant, atelier, halle] of [
+      ['evenements/index.html', 'vendredi 22 janvier 2027', 'samedi 16 janvier 2027', 'au lieu du ', 'Atelier de danse 17h30 – 19h', "Halle d'Occitanie"],
+      ['oc/evenements/index.html', 'divendres 22 de genièr de 2027', 'dissabte 16 de genièr de 2027', '', 'Talhièr de dança 17h30 – 19h', "Hala d'Occitània"],
+    ]) {
+      const cartes = readFileSync(join(DIST, page), 'utf8').replace(/&#39;/g, "'").match(/<li class="carte[^"]*">[\s\S]*?<\/li>/g);
+      const bal = cartes.find((c) => c.includes('Fresquel'));
+      expect(bal, page).toMatch(/^<li class="carte date-changee">/);
+      expect(bal, page).not.toContain('class="tampon"');
+      expect(bal, page).toMatch(new RegExp(`<p class="date">${nouveau}`));
+      expect(bal, page).toContain(`<p class="ancienne-date">${avant}<del>${ancien}</del></p>`);
+      expect(bal, page).not.toContain('Nouvelle date');
+      for (const info of [atelier, halle, 'Jeannette Gontié']) expect(bal, page).toContain(info);
+    }
+    const admin = readFileSync(join(DIST, 'admin/config.yml'), 'utf8');
+    expect(admin).toMatch(/name: ancienne_date, label: [^}]*widget: datetime[^}]*required: false/);
+  });
+
+  it("seule une carte annulée porte la croix et le grisé, pas une carte dont la date a changé", () => {
+    const css = readdirSync(join(DIST, '_astro')).filter((f) => f.endsWith('.css')).map((f) => readFileSync(join(DIST, '_astro', f), 'utf8')).join('');
+    expect(css).toMatch(/\.carte\.annule \.affiche:after|\.carte\.annule \.affiche::after/);
+    expect(css).not.toMatch(/(^|[},])\.carte \.affiche:{1,2}(before|after)/);
   });
 
   it('la participation forfaitaire est annoncée comme annuelle, en français et en occitan', () => {

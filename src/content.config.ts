@@ -35,6 +35,7 @@ const evenements = defineCollection({
       lien: z.string().optional(), // adresse complète (HelloAsso…) ou page du site (/archives/…/)
       annule: z.boolean().optional(), // croix sur l'affiche, date barrée
       nouvelle_date: z.string().optional(), // ex. « 22 janvier ? » : affichée sous la date d'origine
+      ancienne_date: z.coerce.date().optional(), // date changée : ancienne date barrée sous la nouvelle
     }),
 });
 
