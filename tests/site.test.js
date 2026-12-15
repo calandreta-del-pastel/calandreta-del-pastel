@@ -328,11 +328,14 @@ describe('site construit', () => {
     }
   });
 
-  it("l'atelier de danse du bal Fresquel reste visible sur la carte, hors « En savoir plus »", () => {
-    for (const [page, atelier] of [['evenements/index.html', 'Atelier de danse 17h30 – 19h'], ['oc/evenements/index.html', 'Talhièr de dança 17h30 – 19h']]) {
+  it("l'annulation de l'atelier de danse du bal Fresquel est visible sur la carte, hors « En savoir plus »", () => {
+    for (const [page, atelier] of [['evenements/index.html', 'Atelier de danse annulé'], ['oc/evenements/index.html', 'Talhièr de dança anullat']]) {
       const cartes = readFileSync(join(DIST, page), 'utf8').match(/<li class="carte[^"]*">[\s\S]*?<\/li>/g);
-      const visible = cartes.find((c) => c.includes('Fresquel')).replace(/<details[\s\S]*?<\/details>/, '');
+      const bal = cartes.find((c) => c.includes('Fresquel'));
+      const visible = bal.replace(/<details[\s\S]*?<\/details>/, '');
       expect(visible, page).toContain(atelier);
+      expect(visible, page).not.toContain('17h30');
+      expect(bal, page).not.toMatch(/sera proposé|serà prepausat/);
     }
   });
 
@@ -344,8 +347,8 @@ describe('site construit', () => {
 
   it("le bal Fresquel passe au 22 janvier : ancienne date barrée, infos lisibles, pas de tampon (l'affiche porte « Changement de date »)", () => {
     for (const [page, nouveau, ancien, avant, atelier, halle] of [
-      ['evenements/index.html', 'vendredi 22 janvier 2027', 'samedi 16 janvier 2027', 'au lieu du ', 'Atelier de danse 17h30 – 19h', "Halle d'Occitanie"],
-      ['oc/evenements/index.html', 'divendres 22 de genièr de 2027', 'dissabte 16 de genièr de 2027', '', 'Talhièr de dança 17h30 – 19h', "Hala d'Occitània"],
+      ['evenements/index.html', 'vendredi 22 janvier 2027', 'samedi 16 janvier 2027', 'au lieu du ', 'Atelier de danse annulé', "Halle d'Occitanie"],
+      ['oc/evenements/index.html', 'divendres 22 de genièr de 2027', 'dissabte 16 de genièr de 2027', '', 'Talhièr de dança anullat', "Hala d'Occitània"],
     ]) {
       const cartes = readFileSync(join(DIST, page), 'utf8').replace(/&#39;/g, "'").match(/<li class="carte[^"]*">[\s\S]*?<\/li>/g);
       const bal = cartes.find((c) => c.includes('Fresquel'));
