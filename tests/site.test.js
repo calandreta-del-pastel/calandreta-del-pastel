@@ -264,10 +264,11 @@ describe('site construit', () => {
     expect(admin).toMatch(/name: date_affichee, label: [^}]*required: false/);
   });
 
-  it("pas de Total Festum annoncé en 2027 (prochaine édition : juin 2028, à l'Évêché)", () => {
+  it("Total Festum du 6 juin 2027 annoncé dans « À venir » (retiré par erreur puis remis)", () => {
     const html = readFileSync(join(DIST, 'evenements/index.html'), 'utf8');
     const aVenir = html.slice(html.indexOf('À venir'), html.indexOf('Déjà passés'));
-    expect(aVenir).not.toContain('Total Festum');
+    expect(aVenir).toContain('Total Festum');
+    expect(aVenir).toContain('dimanche 6 juin 2027');
   });
 
   it('carnaval et vide-grenier de printemps 2027 aux dates réservées avec le service manifestation', () => {

@@ -20,5 +20,5 @@ HO = Halle d'Occitanie ; Allées = Allées Jean Jaurès ; VG = vide-grenier ; TF
 - Week-end du 3 et 4 juin : Évêché, Total Festum
 
 ## Sur le site
-Publié jusqu'à juin 2027, options exclues : bal Fresquel (22 janvier au lieu du 16), carnaval (20 mars), vide-grenier (11 avril), grand bal du 12 juin.
+Publié jusqu'à juin 2027, options exclues : bal Fresquel (22 janvier au lieu du 16), carnaval (20 mars), vide-grenier (11 avril), grand bal du 12 juin. Total Festum du 6 juin 2027 gardé sur le site (retiré par erreur puis remis le 18/12/2026).
 Affiches retouchées sur le site : bal Fresquel (bandeau « Changement de date – Vendredi 22 janvier »), vide-grenier (« Dim. 11 avril »). Les fichiers d'origine des graphistes ne sont pas modifiés.
