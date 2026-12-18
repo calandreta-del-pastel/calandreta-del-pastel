@@ -43,7 +43,6 @@ const ecole = accueil && {
   description: t.descriptionSite,
   url: adresse('/'),
   logo: new URL(logo.src, Astro.site).href,
-  email: infos.emails.at(-1)?.adresse,
   ...(infos.telephone && { telephone: infos.telephone }),
   address: { '@type': 'PostalAddress', streetAddress: rue, postalCode: villeCp.slice(0, 5), addressLocality: villeCp.slice(6), addressCountry: 'FR' },
   sameAs: [infos.facebook, infos.instagram].filter(Boolean),
@@ -117,7 +116,7 @@ const ecole = accueil && {
           <h2>Calandreta del Pastèl</h2>
           <p>{infos.adresse}</p>
           {infos.telephone && <p><a href={`tel:${infos.telephone.replaceAll(' ', '')}`}>{infos.telephone}</a></p>}
-          <p><a href={`mailto:${infos.emails.at(-1)?.adresse}`}>{infos.emails.at(-1)?.adresse}</a></p>
+          <p><a href={lien('/contact/')}>{t.contact}</a></p>
         </div>
         <div>
           <h2>{t.soutenir}</h2>

@@ -3,9 +3,9 @@
   "telephone": "",
   "emails": [
     {
-      "role": "Direction pédagogique",
+      "role": "Inscription école",
       "adresse": "cap.lavaur@calandreta.org",
-      "role_oc": "Direccion pedagogica"
+      "role_oc": "Inscripcion a l'escòla"
     },
     {
       "role": "Bureau associatif",
@@ -13,9 +13,9 @@
       "role_oc": "Burèu associatiu"
     },
     {
-      "role": "Pôle communication",
-      "adresse": "cominfocompastel@gmail.com",
-      "role_oc": "Pòl comunicacion"
+      "role": "Événements",
+      "adresse": "vaureoc81@gmail.com",
+      "role_oc": "Eveniments"
     }
   ],
   "horaires": [

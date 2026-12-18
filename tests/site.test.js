@@ -381,4 +381,31 @@ describe('site construit', () => {
     for (const ligne of ['Accueil en classe : 8h45 – 9h', 'Classe : 9h – 12h et 13h30 – 16h30', 'Accueil des parents le soir : 16h30 – 17h', 'Garderie : 8h – 8h45 et 17h – 18h']) expect(fr).toContain(ligne);
     for (const ligne of ['Acuèlh en classa : 8h45 – 9h', 'Classa : 9h – 12h e 13h30 – 16h30', 'Acuèlh dels parents al ser : 16h30 – 17h', 'Gardariá : 8h – 8h45 e 17h – 18h']) expect(oc).toContain(ligne);
   });
+
+  it("l'adresse privée cominfocompastel@gmail.com n'apparaît nulle part sur le site", () => {
+    for (const fichier of fichiersHtml(DIST)) expect(readFileSync(fichier, 'utf8'), fichier).not.toContain('cominfocompastel@');
+  });
+
+  it("pied de page et encart de l'accueil renvoient à la page Contact, sans adresse e-mail", () => {
+    for (const [page, contact] of [['index.html', `${BASE}contact/`], ['oc/index.html', `${BASE}oc/contact/`]]) {
+      const html = readFileSync(join(DIST, page), 'utf8');
+      const pied = html.slice(html.indexOf('<footer'));
+      const encart = html.match(/<section class="encart-contact">[\s\S]*?<\/section>/)[0];
+      for (const bloc of [pied, encart]) {
+        expect(bloc, page).not.toContain('mailto:');
+        expect(bloc, page).toContain(`href="${contact}"`);
+      }
+      expect(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1], page).not.toContain('"email"');
+    }
+  });
+
+  it('contacts : « Inscription école » et « Événements » (vaureoc81@gmail.com)', () => {
+    const fr = readFileSync(join(DIST, 'contact/index.html'), 'utf8');
+    const oc = readFileSync(join(DIST, 'oc/contact/index.html'), 'utf8').replace(/&#39;/g, "'");
+    expect(fr).toMatch(/Inscription école : <a href="mailto:cap\.lavaur@calandreta\.org">/);
+    expect(fr).toMatch(/Événements : <a href="mailto:vaureoc81@gmail\.com">/);
+    expect(oc).toMatch(/Inscripcion a l'escòla : <a href="mailto:cap\.lavaur@calandreta\.org">/);
+    expect(oc).toMatch(/Eveniments : <a href="mailto:vaureoc81@gmail\.com">/);
+    expect(fr).not.toContain('Direction pédagogique');
+  });
 });

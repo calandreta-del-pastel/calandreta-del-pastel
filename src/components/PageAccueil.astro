@@ -41,7 +41,7 @@ const aLaUne = await Promise.all(a_la_une.map(async (id) => {
 
   <section class="encart-contact">
     <h2>{t.nousContacter}</h2>
-    <p>{t.contactPhrase} <a href={`mailto:${infos.emails.at(-1)?.adresse}`}>{infos.emails.at(-1)?.adresse}</a>{infos.telephone ? ` ${t.contactTelephone} ${infos.telephone}` : ''}.</p>
+    <p>{t.contactPhrase}{infos.telephone ? ` ${t.contactTelephone} ${infos.telephone}` : ''}.</p>
     <a class="bouton" href={lienSite(enLangue('/contact/', langue))}>{t.toutesCoordonnees}</a>
   </section>
 </Base>
