@@ -8,6 +8,6 @@ La Calandreta del Pastèl vos dona rendètz-vos a la Hala d'Occitània per un ba
 
 **Lo talhièr de dança previst de 17 h 30 a 19 h amb Jeannette Gontié es anullat.** Lo bal començarà a 21 h.
 
-Debutants o costumièrs dels bals trad, totes son benvenguts ! Pichona restauracion sus plaça.
+Debutants o costumièrs dels bals trad, totes son benvenguts ! Estanquet sus plaça.
 
 **Dintrada : 10 €**

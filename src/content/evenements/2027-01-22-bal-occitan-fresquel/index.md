@@ -11,7 +11,7 @@ La Calandreta del Pastèl vous donne rendez-vous à la Halle d'Occitanie pour un
 
 **L'atelier de danse prévu de 17 h 30 à 19 h avec Jeannette Gontié est annulé.** Le bal débutera à 21 h.
 
-Débutants ou habitués des bals trad, tout le monde est le bienvenu ! Petite restauration sur place.
+Débutants ou habitués des bals trad, tout le monde est le bienvenu ! Buvette sur place.
 
 **Entrée : 10 €**
 

@@ -346,7 +346,7 @@ describe('site construit', () => {
     expect(admin).toMatch(/name: nouvelle_date, label: [^}]*i18n: true/);
   });
 
-  it("le bal Fresquel passe au 22 janvier : ancienne date barrée, infos lisibles, pas de tampon (l'affiche porte « Changement de date »)", () => {
+  it("le bal Fresquel passe au 22 janvier : ancienne date barrée, infos lisibles, buvette, pas de tampon", () => {
     for (const [page, nouveau, ancien, avant, atelier, halle] of [
       ['evenements/index.html', 'vendredi 22 janvier 2027', 'samedi 16 janvier 2027', 'au lieu du ', 'Atelier de danse annulé', "Halle d'Occitanie"],
       ['oc/evenements/index.html', 'divendres 22 de genièr de 2027', 'dissabte 16 de genièr de 2027', '', 'Talhièr de dança anullat', "Hala d'Occitània"],
@@ -359,6 +359,8 @@ describe('site construit', () => {
       expect(bal, page).toContain(`<p class="ancienne-date">${avant}<del>${ancien}</del></p>`);
       expect(bal, page).not.toContain('Nouvelle date');
       for (const info of [atelier, halle, 'Jeannette Gontié']) expect(bal, page).toContain(info);
+      expect(bal, page).toMatch(/Buvette sur place|Estanquet sus plaça/);
+      expect(bal, page).not.toMatch(/restauration|restauracion/);
     }
     const admin = readFileSync(join(DIST, 'admin/config.yml'), 'utf8');
     expect(admin).toMatch(/name: ancienne_date, label: [^}]*widget: datetime[^}]*required: false/);
