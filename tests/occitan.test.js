@@ -4,6 +4,7 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { TEXTES } from '../src/lib/langue.js';
 import infos from '../src/data/infos.json';
+import { reunions } from '../src/data/reunions.json';
 import menu from '../src/data/menu.json';
 
 const CONTENU = new URL('../src/content/', import.meta.url).pathname.replace(/^\/([A-Z]:)/, '$1');
@@ -19,6 +20,7 @@ const textesOc = [
   ...fichiersOc,
   ['TEXTES.oc', JSON.stringify(Object.values(TEXTES.oc))],
   ['menu.json texte_oc', JSON.stringify(menu.entrees.map((e) => e.texte_oc))],
+  ['reunions.json titre_oc / lieu_oc', JSON.stringify(reunions.map((r) => [r.titre_oc, r.lieu_oc]))],
   ['infos.json role_oc / horaires_oc', JSON.stringify([infos.emails.map((e) => e.role_oc), infos.horaires_oc])],
 ];
 

@@ -1,0 +1,22 @@
+{
+  "reunions": [
+    {
+      "titre": "CA + AG",
+      "titre_oc": "Conselh d'administracion e assemblada generala",
+      "date": "2027-01-23",
+      "horaire": "10h"
+    },
+    {
+      "titre": "CA",
+      "titre_oc": "Conselh d'administracion",
+      "date": "2027-03-30",
+      "horaire": "18h"
+    },
+    {
+      "titre": "CA",
+      "titre_oc": "Conselh d'administracion",
+      "date": "2027-06-29",
+      "horaire": "18h"
+    }
+  ]
+}

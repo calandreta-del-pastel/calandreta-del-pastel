@@ -13,6 +13,7 @@ const PAGES = [
   'charte/',
   'asso-et-prix/',
   'evenements/',
+  'calendrier/',
   'contact/',
   'archives/vide-grenier-2025/',
   'archives/total-festum-2025/',
@@ -282,6 +283,32 @@ describe('site construit', () => {
       expect(carte, page).toContain(halle);
       expect(cartes.find((c) => c.includes(videGrenier)), page).toBeDefined();
     }
+  });
+
+  it('le calendrier liste à plat les événements et réunions à venir, dans l’ordre, avec un repère par type', () => {
+    const debut = new Date(new Date().toDateString());
+    const { reunions } = JSON.parse(readFileSync(new URL('../src/data/reunions.json', import.meta.url), 'utf8'));
+    const dossier = new URL('../src/content/evenements/', import.meta.url);
+    const evenements = readdirSync(dossier).map((d) => readFileSync(new URL(`${d}/index.md`, dossier), 'utf8').match(/^date: "?([\d-]+)/m)[1]);
+    const attendu = [...evenements.map((date) => ({ date, type: 'evenement' })), ...reunions.map((r) => ({ date: r.date, type: 'reunion' }))]
+      .filter((l) => new Date(l.date) >= debut)
+      .sort((a, b) => a.date.localeCompare(b.date))
+      .map((l) => `${l.type} ${l.date}`);
+    expect(attendu.length).toBeGreaterThan(0);
+    for (const [page, evenement, reunion] of [['calendrier/index.html', 'Événement', 'Réunion'], ['oc/calendrier/index.html', 'Eveniment', 'Amassada']]) {
+      const main = readFileSync(join(DIST, page), 'utf8').match(/<main[\s\S]*<\/main>/)[0];
+      const lignes = [...main.matchAll(/<li class="ligne (evenement|reunion)[^"]*">[\s\S]*?<\/li>/g)];
+      expect(lignes.map((l) => `${l[1]} ${l[0].match(/datetime="([^"]+)"/)[1]}`), page).toEqual(attendu);
+      for (const [ligne, type] of lignes) expect(ligne, page).toContain(`>${type === 'reunion' ? reunion : evenement}<`);
+      expect(main, page).toContain('class="legende"');
+      expect(main, page).not.toContain('<img');
+    }
+  });
+
+  it('/admin permet de modifier les réunions (CA, AG) et le texte du calendrier', () => {
+    const admin = readFileSync(join(DIST, 'admin/config.yml'), 'utf8');
+    expect(admin).toContain('file: src/data/reunions.json');
+    expect(admin).toContain('file: src/content/pages/calendrier/index.{{locale}}.md');
   });
 
   it('la page Événements liste les événements de la saison', () => {

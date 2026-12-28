@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { dateLongue, enLangue, liensEnLangue, traduire } from '../src/lib/langue.js';
+import { dateLongue, enLangue, jourCourt, liensEnLangue, moisAnnee, traduire } from '../src/lib/langue.js';
 
 describe('enLangue', () => {
   it("ajoute /oc devant les liens internes pour l'occitan", () => {
@@ -55,4 +55,16 @@ describe('liensEnLangue', () => {
     );
   });
   it('en français, ne change rien', () => expect(liensEnLangue(html, 'fr', base)).toBe(html));
+});
+
+describe('dates du calendrier', () => {
+  const date = new Date('2027-01-22');
+  it('donne le jour et le mois en français', () => {
+    expect(jourCourt(date, 'fr')).toBe('ven. 22');
+    expect(moisAnnee(date, 'fr')).toBe('janvier 2027');
+  });
+  it('donne le jour et le mois en occitan, sans abréviation', () => {
+    expect(jourCourt(date, 'oc')).toBe('divendres 22');
+    expect(moisAnnee(date, 'oc')).toBe('genièr de 2027');
+  });
 });

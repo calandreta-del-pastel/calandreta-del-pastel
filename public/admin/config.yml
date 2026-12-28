@@ -115,6 +115,7 @@ collections:
       - { name: asso-et-prix, label: Asso et prix, file: src/content/pages/asso-et-prix/index.{{locale}}.md, media_folder: '', public_folder: '', fields: *champs_page }
       - { name: charte, label: Charte, file: src/content/pages/charte/index.{{locale}}.md, media_folder: '', public_folder: '', fields: *champs_page }
       - { name: evenements, label: Événements (texte d'introduction), file: src/content/pages/evenements/index.{{locale}}.md, media_folder: '', public_folder: '', fields: *champs_page }
+      - { name: calendrier, label: Calendrier (texte d'introduction), file: src/content/pages/calendrier/index.{{locale}}.md, media_folder: '', public_folder: '', fields: *champs_page }
       - { name: contact, label: Contact (texte d'introduction), file: src/content/pages/contact/index.{{locale}}.md, media_folder: '', public_folder: '', fields: *champs_page }
 
   - name: nouvelles_pages
@@ -196,6 +197,26 @@ collections:
           - { name: info, label: Activité / ville, required: false }
           - { name: logo, label: Logo, widget: image, required: false }
           - { name: lien, label: Site web, required: false }
+
+  - name: reunions
+    label: Réunions (CA, AG)
+    files:
+      - name: reunions
+        label: Dates des CA et AG
+        file: src/data/reunions.json
+        fields:
+          - name: reunions
+            label: Réunions
+            widget: list
+            summary: '{{fields.date}} – {{fields.titre}}'
+            hint: 'Affichées sur la page Calendrier, visible par tout le monde. Une réunion passée disparaît toute seule le lendemain.'
+            fields:
+              - { name: titre, label: Titre, hint: 'Ex. : CA, ou CA + AG' }
+              - { name: titre_oc, label: Titre en occitan, required: false, hint: 'Vide : le titre français est repris.' }
+              - { name: date, label: Date, widget: datetime, type: date }
+              - { name: horaire, label: Horaire, required: false, hint: 'Ex. : 18h' }
+              - { name: lieu, label: Lieu, required: false }
+              - { name: lieu_oc, label: Lieu en occitan, required: false }
 
   - name: infos
     label: Infos pratiques

@@ -26,6 +26,11 @@
       "texte_oc": "Eveniments"
     },
     {
+      "texte": "Calendrier",
+      "page": "calendrier",
+      "texte_oc": "Calendièr"
+    },
+    {
       "texte": "Contact",
       "page": "contact",
       "texte_oc": "Contacte"

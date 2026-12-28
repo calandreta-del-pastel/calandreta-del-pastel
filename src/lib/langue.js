@@ -32,6 +32,16 @@ export function dateLongue(date, langue) {
   return `${JOURS_OC[date.getUTCDay()]} ${jorn === 1 ? '1èr' : jorn} ${de}${mes} de ${date.getUTCFullYear()}`;
 }
 
+// Page Calendrier : « ven. 22 » / « divendres 22 », et « janvier 2027 » / « genièr de 2027 ».
+export function jourCourt(date, langue) {
+  if (langue === 'oc') return `${JOURS_OC[date.getUTCDay()]} ${date.getUTCDate()}`;
+  return date.toLocaleDateString('fr-FR', { weekday: 'short', day: 'numeric', timeZone: 'UTC' });
+}
+export function moisAnnee(date, langue) {
+  if (langue === 'oc') return `${MESES_OC[date.getUTCMonth()]} de ${date.getUTCFullYear()}`;
+  return date.toLocaleDateString('fr-FR', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+}
+
 // Données d'une page ou d'un événement dans la langue : les champs traduits remplacent le français,
 // les autres (images, dates, réglages) restent ceux du français.
 export function traduire(fr, oc) {
@@ -76,6 +86,9 @@ export const TEXTES = {
     nouvelleDate: 'Nouvelle date',
     auLieuDu: 'au lieu du ',
     plus: 'En savoir plus',
+    evenement: 'Événement',
+    reunion: 'Réunion',
+    reunionLegende: 'Réunion (CA / AG)',
   },
   oc: {
     accueil: 'Acuèlh',
@@ -109,6 +122,9 @@ export const TEXTES = {
     nouvelleDate: 'Data novèla',
     auLieuDu: '',
     plus: 'Ne saber mai',
+    evenement: 'Eveniment',
+    reunion: 'Amassada',
+    reunionLegende: "Amassada (conselh d'administracion, assemblada generala)",
     pasTraduit: 'Aqueste tèxte es pas encara traduch en occitan : vaquí la version francesa.',
   },
 };

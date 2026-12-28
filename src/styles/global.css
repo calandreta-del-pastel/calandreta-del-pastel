@@ -152,3 +152,22 @@ main { padding: 2.5rem 0 4rem; }
 .tampon { position: absolute; top: 1rem; left: 50%; z-index: 1; transform: translateX(-50%) rotate(-6deg); background: #fff; color: var(--corail); border: 3px solid var(--corail); border-radius: .4rem; padding: .15rem .8rem; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; }
 .carte .ancienne-date { margin: .1rem 0 0; font-size: .9rem; color: #555; }
 .carte .nouvelle-date { margin: .25rem 0 0; font-weight: 700; color: var(--vert-fonce); }
+
+/* Calendrier : une ligne par date, vert pour les événements, corail pour les réunions (CA, AG) */
+.legende { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; font-weight: 700; }
+.legende li { display: flex; align-items: center; gap: .5rem; }
+.legende li::before { content: ''; flex: none; width: 1rem; height: 1rem; border-radius: .25rem; background: var(--vert); }
+.legende .reunion::before { background: var(--corail); }
+.mois h2 { font-size: 1.4rem; margin: 2rem 0 .75rem; }
+.mois h2::first-letter { text-transform: uppercase; }
+.calendrier { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; }
+.ligne { display: grid; grid-template-columns: 1fr auto; gap: .1rem 1rem; align-items: center; padding: .75rem 1rem; background: var(--vert-clair); border-left: .5rem solid var(--vert); border-radius: .5rem; }
+.ligne.reunion { background: var(--rose); border-color: var(--corail); }
+.ligne time { font-weight: 700; color: var(--vert-fonce); }
+.ligne div { grid-column: 1 / -1; grid-row: 2; }
+.ligne div span { display: block; font-size: .95rem; }
+.ligne .type { font-size: .875rem; }
+@media (min-width: 40rem) {
+  .ligne { grid-template-columns: 8rem 1fr auto; }
+  .ligne div { grid-column: 2; grid-row: 1; }
+}
