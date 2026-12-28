@@ -3,9 +3,11 @@ import TexteEnLangue from './TexteEnLangue.astro';
 import { getCollection, getEntry, render } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Bandeau from './Bandeau.astro';
+import infos from '../data/infos.json';
 import donneesReunions from '../data/reunions.json';
 import { calendrier } from '../lib/evenements.js';
-import { jourCourt, moisAnnee, TEXTES } from '../lib/langue.js';
+import { enLangue, jourCourt, moisAnnee, TEXTES } from '../lib/langue.js';
+import { lienSite } from '../lib/url.js';
 import { enVersion } from '../lib/traduction';
 interface Props { langue?: 'fr' | 'oc' }
 const { langue = 'fr' } = Astro.props;
@@ -20,16 +22,18 @@ const mois = await Promise.all(calendrier(await getCollection('evenements'), don
   Promise.all(lignes.map(async ({ date, evenement, reunion }) => {
     if (evenement) {
       const { titre, date_affichee, horaire, lieu, annule } = (await enVersion('evenements', evenement, langue)).donnees;
-      return { type: 'evenement', date, jour: date_affichee ?? jourCourt(date, langue), titre, horaire, lieu, annule };
+      return { type: 'evenement', date, jour: date_affichee ?? jourCourt(date, langue), titre, horaire, lieu, annule, lien: lienSite(enLangue(`/evenements/#${evenement.id}`, langue)) };
     }
     const oc = langue === 'oc';
-    return { type: 'reunion', date, jour: jourCourt(date, langue), titre: (oc && reunion.titre_oc) || reunion.titre, horaire: reunion.horaire, lieu: (oc && reunion.lieu_oc) || reunion.lieu, annule: false };
+    return { type: 'reunion', date, jour: jourCourt(date, langue), titre: (oc && reunion.titre_oc) || reunion.titre, horaire: reunion.horaire, lieu: (oc && reunion.lieu_oc) || reunion.lieu, annule: false, lien: undefined };
   })),
 ));
 ---
 <Base titre={donnees.titre} description={donnees.description} langue={langue} traduit={traduit}>
   <Bandeau titre={donnees.titre} image={donnees.image} alt={donnees.image_alt} />
   <div class="prose texte"><TexteEnLangue langue={langue}><Content /></TexteEnLangue></div>
+
+  <p class="abonnement">{t.abonnement} <a href={infos.agenda_google}>Google Agenda</a> · <a href={infos.agenda_ics}>{t.autresAgendas}</a></p>
 
   <ul class="legende">
     <li class="evenement">{t.evenement}</li>
@@ -45,7 +49,7 @@ const mois = await Promise.all(calendrier(await getCollection('evenements'), don
           <li class={`ligne ${l.type}`}>
             <time datetime={l.date.toISOString().slice(0, 10)}>{l.annule ? <del>{l.jour}</del> : l.jour}</time>
             <div>
-              <strong>{l.titre}</strong>
+              <strong>{l.lien ? <a href={l.lien}>{l.titre}</a> : l.titre}</strong>
               <span>{[l.annule && t.annule, l.horaire, l.lieu].filter(Boolean).join(' · ')}</span>
             </div>
             <span class="type">{l.type === 'reunion' ? t.reunion : t.evenement}</span>

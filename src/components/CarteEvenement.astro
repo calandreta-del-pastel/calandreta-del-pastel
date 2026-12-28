@@ -17,6 +17,7 @@ const aDuTexte = Boolean(texte.body?.trim());
 const alt = `${t.affiche} : ${titre}`;
 ---
 <li class:list={['carte', { paysage: affiche && affiche.width > affiche.height, annule, 'date-changee': ancienne_date }]}>
+  <span class="ancre" id={evenement.id}></span>
   {annule
     ? <figure class="affiche">{affiche && <Image src={affiche} alt={alt} width={480} />}<span class="tampon">{t.annule}</span></figure>
     : affiche && <Image src={affiche} alt={alt} width={480} />}

@@ -34,5 +34,7 @@
   "facebook": "https://www.facebook.com/profile.php?id=61550872692265",
   "helloasso_calandreta": "https://www.helloasso.com/associations/calandreta-del-pastel",
   "helloasso_vaureoc": "https://www.helloasso.com/associations/vaure-oc",
-  "don": "https://www.helloasso.com/associations/calandreta-del-pastel/formulaires/2"
+  "don": "https://www.helloasso.com/associations/calandreta-del-pastel/formulaires/2",
+  "agenda_google": "https://calendar.google.com/calendar/u/0?cid=YmIzNTcyNTU4MTRkMTIyNDk2M2E4MmE2ODA5M2IzOTEwYWUxMGQ0OTk5NGExNzk3ZjkzMjljNjY2ODVlZWZhMEBncm91cC5jYWxlbmRhci5nb29nbGUuY29t",
+  "agenda_ics": "webcal://calendar.google.com/calendar/ical/bb357255814d1224963a82a68093b3910ae10d49994a1797f9329c66685eefa0%40group.calendar.google.com/public/basic.ics"
 }

@@ -30,7 +30,7 @@ function fichiersHtml(dossier) {
 
 // Chemin local dans dist/ d'une URL interne au site (ou null si externe).
 function cible(url) {
-  if (/^(https?:|mailto:|tel:|#|data:)/.test(url) || url.startsWith('//')) return null;
+  if (/^(https?:|webcal:|mailto:|tel:|#|data:)/.test(url) || url.startsWith('//')) return null;
   if (!url.startsWith(BASE)) return { erreur: `lien sans le préfixe ${BASE}` };
   let chemin = decodeURIComponent(url.slice(BASE.length).split(/[?#]/)[0]);
   if (chemin === '' || chemin.endsWith('/')) chemin += 'index.html';
@@ -303,6 +303,34 @@ describe('site construit', () => {
       expect(main, page).toContain('class="legende"');
       expect(main, page).not.toContain('<img');
     }
+  });
+
+  it('dans le calendrier, chaque événement mène à sa carte de la page Événements ; les réunions n’ont pas de lien', () => {
+    for (const [page, evenements] of [['calendrier/index.html', 'evenements/'], ['oc/calendrier/index.html', 'oc/evenements/']]) {
+      const cartes = readFileSync(join(DIST, evenements, 'index.html'), 'utf8');
+      const lignes = [...readFileSync(join(DIST, page), 'utf8').matchAll(/<li class="ligne (evenement|reunion)[^"]*">[\s\S]*?<\/li>/g)];
+      for (const [ligne, type] of lignes) {
+        const lien = ligne.match(/<a href="([^"#]+)#([^"]+)"/);
+        if (type === 'reunion') { expect(ligne, page).not.toContain('<a '); continue; }
+        expect(lien?.[1], page).toBe(`${BASE}${evenements}`);
+        expect(cartes.split(`id="${lien[2]}"`).length, `${page} : ancre ${lien[2]}`).toBe(2);
+      }
+    }
+  });
+
+  it("le calendrier propose de s'abonner à l'agenda des parents (Google, et webcal pour iPhone et autres), avant la légende", () => {
+    const { agenda_google, agenda_ics } = JSON.parse(readFileSync(new URL('../src/data/infos.json', import.meta.url), 'utf8'));
+    expect(agenda_google).toMatch(/^https:\/\/calendar\.google\.com\/.*cid=/);
+    expect(agenda_ics).toMatch(/^webcal:\/\/calendar\.google\.com\/.*\.ics$/);
+    for (const [page, texte] of [['calendrier/index.html', "S'abonner à l'agenda"], ['oc/calendrier/index.html', "S'abonar a l'agenda"]]) {
+      const html = readFileSync(join(DIST, page), 'utf8').replace(/&#39;/g, "'");
+      const ligne = html.match(/<p class="abonnement">[\s\S]*?<\/p>/)?.[0] ?? '';
+      expect(ligne, page).toContain(texte);
+      for (const lien of [agenda_google, agenda_ics]) expect(ligne, page).toContain(`href="${lien}"`);
+      expect(html.indexOf('class="abonnement"'), page).toBeLessThan(html.indexOf('class="legende"'));
+    }
+    const admin = readFileSync(join(DIST, 'admin/config.yml'), 'utf8');
+    for (const champ of ['agenda_google', 'agenda_ics']) expect(admin).toContain(`name: ${champ}`);
   });
 
   it('/admin permet de modifier les réunions (CA, AG) et le texte du calendrier', () => {

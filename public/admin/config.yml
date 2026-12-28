@@ -243,3 +243,5 @@ collections:
           - { name: helloasso_calandreta, label: Lien HelloAsso Calandreta }
           - { name: helloasso_vaureoc, label: Lien HelloAsso VauréOC }
           - { name: don, label: Lien « Faire un don » }
+          - { name: agenda_google, label: Agenda des parents (lien Google Agenda), hint: 'Affiché sur la page Calendrier.' }
+          - { name: agenda_ics, label: Agenda des parents (iPhone et autres), hint: 'Adresse « iCal » publique de l''agenda, en remplaçant https par webcal.' }

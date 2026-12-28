@@ -33,3 +33,14 @@ const { aVenir, passes } = separerEvenements(await getCollection('evenements'));
     </>
   )}
 </Base>
+<script>
+  // Arrivée depuis le calendrier (/evenements/#…) : la carte s'arrête sous l'en-tête fixe, dont la hauteur varie.
+  const allerALaCarte = () => {
+    const carte = document.getElementById(decodeURIComponent(location.hash.slice(1)))?.closest<HTMLElement>('.carte');
+    if (!carte) return;
+    carte.style.scrollMarginTop = `${document.querySelector<HTMLElement>('.entete')!.offsetHeight + 16}px`;
+    carte.scrollIntoView();
+  };
+  allerALaCarte();
+  addEventListener('load', allerALaCarte);
+</script>
