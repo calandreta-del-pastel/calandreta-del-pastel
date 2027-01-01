@@ -163,6 +163,8 @@ main { padding: 2.5rem 0 4rem; }
 .calendrier { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; }
 .ligne { display: grid; grid-template-columns: 1fr auto; gap: .1rem 1rem; align-items: center; padding: .75rem 1rem; background: var(--vert-clair); border-left: .5rem solid var(--vert); border-radius: .5rem; }
 .ligne.reunion { background: var(--rose); border-color: var(--corail); }
+.abonnement { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; }
+.abonnement .bouton { padding: .45rem 1.1rem; }
 .ligne { position: relative; }
 .ligne a::after { content: ''; position: absolute; inset: 0; } /* toute la ligne mène à la carte de l'événement */
 .ligne:has(a):hover { box-shadow: 0 2px 8px #0002; }

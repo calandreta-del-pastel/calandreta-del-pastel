@@ -33,7 +33,7 @@ const mois = await Promise.all(calendrier(await getCollection('evenements'), don
   <Bandeau titre={donnees.titre} image={donnees.image} alt={donnees.image_alt} />
   <div class="prose texte"><TexteEnLangue langue={langue}><Content /></TexteEnLangue></div>
 
-  <p class="abonnement">{t.abonnement} <a href={infos.agenda_google}>Google Agenda</a> · <a href={infos.agenda_ics}>{t.autresAgendas}</a></p>
+  <p class="abonnement">{t.abonnement} <span aria-hidden="true">👉</span> <a class="bouton" href={infos.agenda_google}>Google Agenda</a> <a class="bouton" href={infos.agenda_ics}>{t.autresAgendas}</a></p>
 
   <ul class="legende">
     <li class="evenement">{t.evenement}</li>

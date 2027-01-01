@@ -326,7 +326,8 @@ describe('site construit', () => {
       const html = readFileSync(join(DIST, page), 'utf8').replace(/&#39;/g, "'");
       const ligne = html.match(/<p class="abonnement">[\s\S]*?<\/p>/)?.[0] ?? '';
       expect(ligne, page).toContain(texte);
-      for (const lien of [agenda_google, agenda_ics]) expect(ligne, page).toContain(`href="${lien}"`);
+      for (const lien of [agenda_google, agenda_ics]) expect(ligne, page).toContain(`<a class="bouton" href="${lien}"`);
+      expect(ligne, `${page} : main ignorée par les lecteurs d'écran`).toMatch(/<span aria-hidden="true">👉<\/span>/);
       expect(html.indexOf('class="abonnement"'), page).toBeLessThan(html.indexOf('class="legende"'));
     }
     const admin = readFileSync(join(DIST, 'admin/config.yml'), 'utf8');

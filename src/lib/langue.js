@@ -89,7 +89,7 @@ export const TEXTES = {
     evenement: 'Événement',
     reunion: 'Réunion',
     reunionLegende: 'Réunion (CA / AG)',
-    abonnement: "S'abonner à l'agenda :",
+    abonnement: "S'abonner à l'agenda",
     autresAgendas: 'iPhone et autres agendas',
   },
   oc: {
@@ -127,7 +127,7 @@ export const TEXTES = {
     evenement: 'Eveniment',
     reunion: 'Amassada',
     reunionLegende: "Amassada (conselh d'administracion, assemblada generala)",
-    abonnement: "S'abonar a l'agenda :",
+    abonnement: "S'abonar a l'agenda",
     autresAgendas: 'iPhone e autres agendas',
     pasTraduit: 'Aqueste tèxte es pas encara traduch en occitan : vaquí la version francesa.',
   },
